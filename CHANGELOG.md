@@ -4,6 +4,11 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Changed
+- Maintenance plan risk table now has probability, impact and a response type (avoid, mitigate, transfer, accept) for each risk; a test checks every row.
+
 ## [1.0.0-rc2] - 2026-11-30
 
 Unit 7: testing, maintenance planning and the report kit. No product feature was added; the fixes below change report and healing behaviour.

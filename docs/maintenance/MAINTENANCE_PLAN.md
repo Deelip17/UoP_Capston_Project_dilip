@@ -36,16 +36,20 @@ AITAF is a single-maintainer prototype, so the plan is deliberately small and au
 
 ## 4. Risks after deployment
 
-| Risk | Likelihood | Impact | Control | Residual |
-|---|---|---|---|---|
-| The model provider changes a model, price or behaviour | Medium | Output quality or cost changes without a code change | Model name and prices are settings; replay cache; mock provider for tests; quarterly live evaluation; labelled fallback when calls fail (D-009) | Quality drift between evaluations goes unnoticed |
-| A dependency has a known vulnerability or a breaking release | Medium | Security exposure or failing build | Pinned versions, `pip-audit` in CI and weekly, Dependabot | A new vulnerability is open until the next Monday |
-| Platform images or action runtimes are retired | High (already seen) | CI fails or warns | Weekly scheduled run on the current image, Dependabot for actions | Short outage of CI possible |
-| A browser update changes behaviour | Medium | Execution tests fail | Playwright pinned, integration and system tests on every pull request | Selenium is untested in a real browser (L-001) |
-| The tested application changes | High | Locators break | Self-Healing Engine proposes repairs; a person approves; intent guard refuses opposite actions | Text rewordings repaired in 2 of 7 trials (L-004) |
-| Personal or secret data reaches a prompt or a report | Low | Privacy breach | Masking layer, injection screen, no secrets in the repository, `.env` ignored | Needs review by the data protection function before any use on real data |
-| One maintainer, no independent reviewer | High | Unreviewed changes, lost knowledge | Documented handoff (`RESUME_HERE.md`), CI as a second pair of eyes, ADR log | Judgement is the author's alone (ADR-047) |
-| Documentation drifts from the code | Medium | Misleading guidance | Matrix and test summary are generated; defect-log test; release checklist | Narrative documents need manual review |
+Probability and impact are rated Low, Medium or High by the author (a judgement, not a measurement). The response is one of avoid, mitigate, transfer or accept, as in the course reading on project risk (Oguz, 2025, Chapter 10).
+
+| Risk | Probability | Impact | Consequence | Response | Control | Residual |
+|---|---|---|---|---|---|---|
+| The model provider changes a model, price or behaviour | Medium | High | Output quality or cost changes without a code change | Mitigate | Model name and prices are settings; replay cache; mock provider for tests; quarterly live evaluation; labelled fallback when calls fail (D-009) | Quality drift between evaluations goes unnoticed |
+| A dependency has a known vulnerability or a breaking release | Medium | High | Security exposure or failing build | Mitigate | Pinned versions, `pip-audit` in CI and weekly, Dependabot | A new vulnerability is open until the next Monday |
+| Platform images or action runtimes are retired | High (already seen) | Medium | CI fails or warns | Mitigate | Weekly scheduled run on the current image, Dependabot for actions | Short outage of CI possible |
+| A browser update changes behaviour | Medium | Medium | Execution tests fail | Mitigate | Playwright pinned, integration and system tests on every pull request | Selenium is untested in a real browser (L-001) |
+| The tested application changes | High | Medium | Locators break | Mitigate | Self-Healing Engine proposes repairs; a person approves; intent guard refuses opposite actions | Text rewordings repaired in 2 of 7 trials (L-004) |
+| Personal or secret data reaches a prompt or a report | Low | High | Privacy breach | Avoid | Use only public demo applications and synthetic data; masking layer, injection screen, no secrets in the repository, `.env` ignored | Needs review by the data protection function before any use on real data |
+| One maintainer, no independent reviewer | High | Medium | Unreviewed changes, lost knowledge | Accept | Documented handoff (`RESUME_HERE.md`), CI as a second pair of eyes, ADR log | Judgement is the author's alone (ADR-047) |
+| Documentation drifts from the code | Medium | Low | Misleading guidance | Accept | Matrix and test summary are generated; defect-log test; release checklist | Narrative documents need manual review |
+
+Transfer (insurance, a vendor service level) is not used: the project has no contract or support agreement, so no risk can be passed to a third party.
 
 ## 5. Limits of this plan
 

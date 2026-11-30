@@ -50,3 +50,21 @@ def test_the_release_checklist_names_the_guarded_steps() -> None:
     text = _text("docs/maintenance/RELEASE_CHECKLIST.md")
     for phrase in ("run_test_levels.py", "__version__", "CHANGELOG", "Rollback"):
         assert phrase in text
+
+
+@pytest.mark.blackbox
+def test_every_risk_has_a_probability_an_impact_and_one_of_the_four_responses() -> None:
+    plan = _text("docs/maintenance/MAINTENANCE_PLAN.md")
+    section = plan.split("## 4. Risks after deployment")[1].split("## 5.")[0]
+    rows = [
+        [cell.strip() for cell in line.strip().strip("|").split("|")]
+        for line in section.splitlines()
+        if line.startswith("| ") and not line.startswith("| Risk") and not line.startswith("|---")
+    ]
+    assert len(rows) >= 8
+    levels = ("Low", "Medium", "High")
+    for cells in rows:
+        assert len(cells) == 7, cells[0]
+        assert cells[1].startswith(levels) and cells[2].startswith(levels), cells[0]
+        assert cells[3] and cells[5] and cells[6], cells[0]
+        assert cells[4] in {"Avoid", "Mitigate", "Transfer", "Accept"}, cells[0]
