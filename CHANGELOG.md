@@ -4,7 +4,12 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [1.0.0-rc2] - 2026-11-30
+
+Unit 7: testing, maintenance planning and the report kit. No product feature was added; the fixes below change report and healing behaviour.
+
 ### Added
+- Unit 7 slice U7-8: handoff for the two Unit 7 documents (`UNIT7_HANDOFF.md`, `UNIT7_SCREENSHOT_GUIDE.md`, `UNIT7_EVIDENCE_BRIEF.md`, with two writer prompts) and the test-case listing `evidence/unit07/logs/E16_test_cases_by_level.txt`.
 - Unit 7 slice U7-7: report assembly kit in `docs/report-kit/` (chapter map, facts sheet with sources, evidence and appendices maps, Gantt template) and the project glossary with abbreviations; a test checks that the kit only names files that exist.
 - Unit 7 slice U7-6: maintenance plan (`docs/maintenance/MAINTENANCE_PLAN.md`), release checklist, Dependabot configuration for pip and GitHub Actions, issue templates for bugs, enhancements and change requests, and a weekly `scheduled-maintenance.yml` (vulnerability audit, outdated list, default tests).
 - Unit 7 slice U7-5: the defect log names a commit for every fixed defect, summarises defects by severity and by the test level that found them, and lists the requirements not fully met; `tests/unit/quality/test_defect_log.py` keeps it traceable.

@@ -1,0 +1,83 @@
+Test cases by level, from the JUnit files written by scripts/run_test_levels.py (run of 29 Nov 2026, mock provider).
+Columns: outcome, seconds, test.
+
+== unit: 1409 tests, 1409 passed ==
+(1,409 tests; the full list is in junit_unit.xml. The slowest 15 are shown.)
+passed     7.14  tests.unit.execution.test_runner_healing::test_an_unreadable_locator_file_skips_healing_instead_of_crashing
+passed     6.95  tests.unit.execution.test_runner_healing::test_a_heal_that_does_not_fix_the_step_stops_after_the_pass_limit
+passed     6.94  tests.unit.execution.test_runner_healing::test_the_summary_reports_the_healing_success_rate
+passed     6.72  tests.unit.execution.test_runner::test_a_flaky_test_is_retried_and_the_attempts_are_recorded
+passed     4.76  tests.unit.execution.test_execute_cli_healing::test_heal_with_a_baseline_repairs_the_test_and_reports_the_rate
+passed     4.71  tests.unit.execution.test_runner::test_parallel_workers_record_every_test_once
+passed     4.64  tests.unit.execution.test_runner_healing::test_two_tests_with_the_same_broken_locator_cost_one_healing_request
+passed     4.61  tests.unit.execution.test_execute_cli::test_a_failing_test_gives_exit_code_one_and_a_screenshot
+passed     4.50  tests.unit.execution.test_runner_healing::test_a_broken_locator_is_healed_and_the_test_passes_on_rerun
+passed     4.47  tests.unit.execution.test_runner_healing::test_the_original_scripts_are_never_changed_only_a_temporary_copy
+passed     4.46  tests.unit.execution.test_runner_healing::test_retries_still_apply_to_failures_that_are_not_locator_problems
+passed     4.41  tests.unit.execution.test_runner_healing::test_the_healer_receives_the_failing_step_the_locator_and_the_dom
+passed     4.41  tests.unit.execution.test_runner_healing::test_a_baseline_signature_is_passed_to_the_healer_when_available
+passed     3.90  tests.unit.execution.test_runner::test_the_tc_id_comes_from_the_manifest_and_falls_back_to_the_file_name
+passed     3.10  tests.unit.execution.test_runner::test_a_run_that_exceeds_the_time_limit_is_stopped
+
+== acceptance: 35 tests, 35 passed ==
+passed     8.68  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr01_three_formats_are_ingested_and_an_unsupported_one_is_refused
+passed     8.34  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr02_bad_input_is_rejected_or_neutralised_and_each_event_is_logged
+passed     6.18  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr03_extraction_output_must_match_the_schema_or_it_is_rejected
+passed     4.40  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr04_ids_ratings_and_rationales_are_stable_across_reruns
+passed    10.68  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr05_vague_and_contradictory_requirements_are_flagged_and_held_back
+passed     0.01  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr06_every_eligible_requirement_gets_each_scenario_type
+passed     0.01  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr07_every_case_has_all_fields_and_is_schema_valid
+passed     0.01  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr08_test_data_is_synthetic_with_no_real_personal_data
+passed     0.00  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr09_seeded_duplicates_are_collapsed_and_counted
+passed    12.63  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr10_review_mode_never_scripts_pending_or_rejected_cases_and_logs_changes
+passed     0.03  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr11_all_three_exports_re_import_without_loss
+passed     2.78  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr13_selenium_scripts_are_generated_and_pass_static_validation
+passed     0.04  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr14_locators_live_in_one_repository_file_per_page_and_scripts_use_names_only
+passed     0.00  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr15_forbidden_constructs_are_rejected_with_a_reason
+passed     0.01  tests.acceptance.test_fr01_fr16_requirements_to_scripts::test_fr16_each_locator_has_a_primary_and_ordered_fallbacks
+passed    15.49  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr20_settings_are_honoured_and_retries_are_recorded
+passed     0.07  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr21_a_non_listed_host_aborts_before_any_browser_action
+passed     0.12  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr22_a_locator_change_is_a_locator_failure_and_an_assertion_failure_is_not
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr23_repair_goes_in_cost_order_and_the_model_comes_last
+passed     0.07  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr24_a_present_but_wrong_element_is_rejected_and_the_step_still_fails
+passed     0.01  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr25_healing_history_is_stored_and_a_permanent_update_needs_approval
+passed     0.01  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr26_attempt_limits_are_enforced_and_the_rate_is_in_the_report
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr27_every_failure_receives_a_category_and_accuracy_can_be_computed
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr28_each_failure_has_a_cause_evidence_and_a_next_step
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr29_similar_failures_share_a_cluster_and_confidence_is_between_0_and_1
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr30_secrets_and_personal_data_do_not_reach_the_provider
+passed     0.04  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr31_the_html_report_opens_offline_and_links_every_screenshot_and_log
+passed     0.02  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr32_markdown_and_pdf_come_from_one_data_model_with_identical_figures
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr33_a_trend_over_three_stored_runs_is_shown_and_traces_to_stored_data
+passed     0.00  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr34_one_query_returns_the_full_chain_for_a_result_and_the_reverse
+passed     0.05  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr35_run_and_every_stage_command_exist_and_bad_configuration_is_rejected
+passed     8.01  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr36_with_the_api_unreachable_the_pipeline_completes_and_says_mock
+passed     0.07  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr37_exactly_one_audit_record_per_call_and_no_secret_or_prompt_in_the_table
+passed     0.06  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr38_the_same_seed_gives_the_same_mutations_and_healing_is_reported_per_kind
+passed     0.02  tests.acceptance.test_fr17_fr39_execution_to_reporting::test_at_fr39_metrics_are_exported_as_csv_with_at_least_two_quantitative_values
+
+== integration: 8 tests, 8 passed ==
+passed    83.03  tests.integration.test_corpus_build::test_the_corpus_has_at_least_forty_failures_and_blank_labels
+passed     8.81  tests.integration.test_execution_shop::test_real_browser_run_stores_results_and_failure_evidence
+passed    11.25  tests.integration.test_execution_shop::test_a_mutated_locator_is_healed_in_a_real_browser[M-login_submit-id]
+passed    11.10  tests.integration.test_execution_shop::test_a_mutated_locator_is_healed_in_a_real_browser[M-login_submit-class]
+passed    10.96  tests.integration.test_execution_shop::test_a_mutated_locator_is_healed_in_a_real_browser[M-login_submit-xpath]
+passed    10.62  tests.integration.test_execution_shop::test_a_mutated_locator_is_healed_in_a_real_browser[M-login_submit-text]
+passed    93.28  tests.integration.test_pipeline_shop::test_the_whole_pipeline_runs_on_the_demo_shop_and_a_repair_can_be_approved
+passed     2.67  tests.integration.test_report_pdf::test_the_html_report_is_printed_to_a_real_pdf
+
+== system: 14 tests, 14 passed ==
+passed   228.36  tests.system.test_acceptance_browser::test_at_fr12_generated_playwright_scripts_pass_a_syntax_check_and_execute_on_the_shop
+passed     0.01  tests.system.test_acceptance_browser::test_at_fr17_the_playwright_suite_runs_and_returns_results
+passed     0.04  tests.system.test_acceptance_browser::test_at_fr18_every_failure_has_a_screenshot_linked_to_its_result
+passed     0.01  tests.system.test_acceptance_browser::test_at_fr19_the_stored_run_matches_the_console_summary_after_the_process_exits
+passed     0.04  tests.system.test_system_scenarios::test_s1_the_pipeline_turns_twenty_requirements_into_a_report_and_a_dashboard
+passed     0.01  tests.system.test_system_scenarios::test_s2_a_changed_page_triggers_healing_that_never_edits_the_original_scripts
+passed     3.69  tests.system.test_system_scenarios::test_s3_without_approval_the_run_stops_at_the_human_gate
+passed     8.29  tests.system.test_system_scenarios::test_s4_when_the_live_provider_is_down_the_pipeline_still_finishes_and_says_so
+passed     2.08  tests.system.test_system_scenarios::test_s5_an_injected_requirement_is_rejected_and_the_rest_is_still_analysed
+passed     4.06  tests.system.test_system_scenarios::test_s5_empty_and_missing_input_are_reported_with_a_clear_message
+passed     2.15  tests.system.test_system_scenarios::test_s6_a_host_outside_the_allow_list_is_refused_before_anything_starts
+passed     5.76  tests.system.test_system_scenarios::test_s7_a_killed_run_is_reported_incomplete_and_the_database_stays_valid
+passed   175.20  tests.system.test_system_scenarios::test_s8_the_same_run_twice_gives_the_same_outcome
+passed     4.03  tests.system.test_system_scenarios::test_s9_approving_a_repair_updates_the_stored_locator_and_the_script_file
