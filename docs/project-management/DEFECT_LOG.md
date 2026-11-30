@@ -6,15 +6,15 @@ Every entry comes from a real finding and names the commit or the stated limitat
 
 | ID | Found | Found by | Description | Severity | Status | Fix | Regression test |
 |---|---|---|---|---|---|---|---|
-| D-001 | Unit 6, 16 Nov | Reading the report against the evaluation | The report and the Dashboard counted a script as "executable" if its test passed or failed with any error other than a runtime error, so a missing locator counted as executable (100%) while the evaluation figure was 38.9% (mock) and 33.3% (live) | high | fixed (Unit 7) | `script_executability_rate` now counts only a pass or a failure on an assertion, the rule the evaluation uses; Unit 6 value 100.0% kept as published | `tests/unit/reporting/test_report_metrics.py::test_a_script_is_executable_only_if_it_passed_or_failed_on_an_assertion` |
-| D-002 | Unit 6, 16 Nov | Demonstration run and the absent-element control of the healing evaluation | The healer proposed a replacement with the opposite action (a "remove" locator repaired to the "add" button, confidence 0.65; and in the control `add_backpack` repaired to `remove-backpack`) because the ids look alike | high | fixed (Unit 7) | Validation rejects a candidate whose identifying words name the opposite of the original (add/remove, open/close, show/hide, enable/disable, login/logout, create/delete and others). Healing evaluation re-run (seed 42, `evaluation/results/healing_u7_intent_guard.csv`): success 86.5% (32/37) unchanged; false-heal rate 2.1% (1/47) became 0.0% (0/47); control rejection 90% became 100%. **Not independent: the guard was written after seeing this case** | `tests/unit/healing/test_validate.py` (intent tests) |
-| D-003 | Unit 6, 16 Nov | Self-review of the report (Q1) | The report summary did not state the main problem; a reader had to scroll to the failure analysis | medium | fixed (Unit 7) | A "Main problem" line (largest category and cluster) under the summary in the HTML and Markdown reports | `tests/unit/reporting/test_report.py::test_the_summary_states_the_main_problem_in_both_formats` |
-| D-004 | Unit 6, 16 Nov | Self-review of the report (Q2) | Log excerpts carried raw object reprs with memory addresses (`<ShopPage object at 0x...>`) | low | fixed (Unit 7) | Excerpts in HTML and Markdown drop the address; the full log file stays unchanged as evidence | `tests/unit/reporting/test_report.py::test_object_addresses_are_removed_from_log_excerpts_but_kept_in_the_log_file` |
-| D-005 | Unit 6, 16 Nov | Self-review of the report (Q4) | "Healing success rate" counted steps with a proposed locator, not verified repairs, and "API cost per run" divided by two runs without saying which | medium | fixed (Unit 7) | Label "Healing repairs proposed" with the basis "proposed, not verified"; the cost basis names the analysis run and the execution run | `tests/unit/reporting/test_report_metrics.py::test_healing_and_cost_labels_say_what_they_count` |
+| D-001 | Unit 6, 16 Nov | Reading the report against the evaluation | The report and the Dashboard counted a script as "executable" if its test passed or failed with any error other than a runtime error, so a missing locator counted as executable (100%) while the evaluation figure was 38.9% (mock) and 33.3% (live) | high | fixed (Unit 7) | `script_executability_rate` now counts only a pass or a failure on an assertion, the rule the evaluation uses; Unit 6 value 100.0% kept as published (commit aef6da3) | `tests/unit/reporting/test_report_metrics.py::test_a_script_is_executable_only_if_it_passed_or_failed_on_an_assertion` |
+| D-002 | Unit 6, 16 Nov | Demonstration run and the absent-element control of the healing evaluation | The healer proposed a replacement with the opposite action (a "remove" locator repaired to the "add" button, confidence 0.65; and in the control `add_backpack` repaired to `remove-backpack`) because the ids look alike | high | fixed (Unit 7) | Validation rejects a candidate whose identifying words name the opposite of the original (add/remove, open/close, show/hide, enable/disable, login/logout, create/delete and others). Healing evaluation re-run (seed 42, `evaluation/results/healing_u7_intent_guard.csv`): success 86.5% (32/37) unchanged; false-heal rate 2.1% (1/47) became 0.0% (0/47); control rejection 90% became 100%. **Not independent: the guard was written after seeing this case** (commit aef6da3) | `tests/unit/healing/test_validate.py` (intent tests) |
+| D-003 | Unit 6, 16 Nov | Self-review of the report (Q1) | The report summary did not state the main problem; a reader had to scroll to the failure analysis | medium | fixed (Unit 7) | A "Main problem" line (largest category and cluster) under the summary in the HTML and Markdown reports (commit aef6da3) | `tests/unit/reporting/test_report.py::test_the_summary_states_the_main_problem_in_both_formats` |
+| D-004 | Unit 6, 16 Nov | Self-review of the report (Q2) | Log excerpts carried raw object reprs with memory addresses (`<ShopPage object at 0x...>`) | low | fixed (Unit 7) | Excerpts in HTML and Markdown drop the address; the full log file stays unchanged as evidence (commit aef6da3) | `tests/unit/reporting/test_report.py::test_object_addresses_are_removed_from_log_excerpts_but_kept_in_the_log_file` |
+| D-005 | Unit 6, 16 Nov | Self-review of the report (Q4) | "Healing success rate" counted steps with a proposed locator, not verified repairs, and "API cost per run" divided by two runs without saying which | medium | fixed (Unit 7) | Label "Healing repairs proposed" with the basis "proposed, not verified"; the cost basis names the analysis run and the execution run (commit aef6da3) | `tests/unit/reporting/test_report_metrics.py::test_healing_and_cost_labels_say_what_they_count` |
 | D-006 | Unit 6, 16 Nov | CI: `aitaf run` inside the container | `execute` failed ("pytest could not find its config file") because the evidence folder was a relative path and pytest runs from inside the scripts folder | high | fixed (Unit 6) | `RunConfig` makes the scripts and evidence folders absolute (commit 47ed15f) | `tests/unit/execution/test_allowlist_and_config.py::test_relative_folders_are_made_absolute_so_pytest_can_find_its_files` |
 | D-007 | Unit 6, 16 Nov | Release workflow on the first `v1.0.0-rc1` tag | The release guard refused the tag: the package version was still 0.5.0 and the changelog had no `1.0.0-rc1` section | medium | fixed (Unit 6) | Version `1.0.0-rc1`, changelog section, tag re-created at 86a6095 | `tests/unit/quality/test_release.py` |
 | D-008 | Unit 6, 16 Nov | CI lint job on three commits | mypy failed in CI (optional charts library and pandas stubs missing there) while it passed locally | low | fixed (Unit 6) | mypy override for both libraries (commit 90cc1ed) | CI lint job |
-| D-009 | Unit 7, 16 Nov | System scenario S4 (provider outage), tried by hand before the test was written | When the live provider was down, `aitaf analyze` printed "AI-generated output from gpt-4o-mini via OpenAI" although every call had fallen back to the mock; the label was fixed from the settings and ignored the audit (NFR-30) | high | fixed (Unit 7) | The label is computed from the audit: all calls fell back gives "mock-generated output: the live provider failed on all N call(s)..."; some gives "k of N call(s) fell back to the mock"; applied to analyze, generate, script, diagnose and heal | `tests/unit/test_cli.py::test_output_is_not_labelled_live_when_every_call_fell_back_to_the_mock`, `::test_output_says_how_many_calls_fell_back_when_only_some_did`, system scenario S4 |
+| D-009 | Unit 7, 16 Nov | System scenario S4 (provider outage), tried by hand before the test was written | When the live provider was down, `aitaf analyze` printed "AI-generated output from gpt-4o-mini via OpenAI" although every call had fallen back to the mock; the label was fixed from the settings and ignored the audit (NFR-30) | high | fixed (Unit 7) | The label is computed from the audit: all calls fell back gives "mock-generated output: the live provider failed on all N call(s)..."; some gives "k of N call(s) fell back to the mock"; applied to analyze, generate, script, diagnose and heal (commit af69a81) | `tests/unit/test_cli.py::test_output_is_not_labelled_live_when_every_call_fell_back_to_the_mock`, `::test_output_says_how_many_calls_fell_back_when_only_some_did`, system scenario S4 |
 
 ## Known limitations (not fixed; stated in the documents)
 
@@ -31,3 +31,35 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | L-009 | The FR-32 acceptance test makes the PDF with a stub renderer; the real PDF through Chromium is exercised only by `tests/integration/test_report_pdf.py` | Keeps the fast acceptance group browser-free | Kept |
 | L-010 | The FR-20 acceptance test proves that timeout and headed settings reach the tests through the plugin options, using a fake browser fixture; real-browser behaviour of these settings is exercised by the system and integration tests only | Keeps the fast acceptance group browser-free | Kept |
 | L-011 | NFR-23 is not met: 4 workers gave a 2.08x speed-up (90.0 s to 43.2 s on the 54-script demo suite, 12 logical CPUs), target 2.5x | Measured by `scripts/run_test_levels.py --scaling`, one sample on a shared machine. Likely start-up cost per worker (browser launch, plugin set-up) on a short suite; not yet investigated | A longer suite or a lighter start-up; repeat on a 4-core reference machine |
+
+## Summary (30 Nov 2026, after U7-4)
+
+| Measure | Count |
+|---|---|
+| Defects logged | 9 (D-001 to D-009) |
+| By severity | 4 high (D-001, D-002, D-006, D-009), 3 medium (D-003, D-005, D-007), 2 low (D-004, D-008) |
+| Open defects | 0 |
+| Known limitations | 11 (L-001 to L-011) |
+
+## Where each defect was found
+
+| Source | Defects | Limitations |
+|---|---|---|
+| Unit 6 evaluation and demonstration (before system testing) | D-001, D-002 | L-004, L-005, L-006 |
+| Self-review of the report (rubric Q1 to Q5) | D-003, D-004, D-005 | none |
+| CI and the release workflow | D-006, D-007, D-008 | L-007 |
+| System tests (U7-2) | D-009 | none |
+| Acceptance tests (U7-3) | none | L-008, L-009, L-010 |
+| Test-level runner (U7-4) | none | L-011 (NFR-23 not met) |
+
+Reading the table honestly: the acceptance and runner levels found limits, not new defects, and only one defect came from the system tests. The fixes came mainly from reviewing the output as a user; that is also a reason the five partly-met requirements in `ACCEPTANCE_MATRIX.md` matter more than the defect count.
+
+## Requirements not fully met
+
+| Requirement | State | Entry |
+|---|---|---|
+| FR-12 Playwright scripts | Partly met (executability 38.9% mock, 33.3% live, target 80%) | L-006 |
+| FR-13, FR-17 Selenium | Partly met (fake driver only) | L-001 |
+| FR-32 PDF | Partly met in the fast test (stub) | L-009 |
+| FR-33 Dashboard | Partly met (no coverage tile, no run links) | L-002 |
+| NFR-23 parallel speed-up | Not met (2.08x against 2.5x) | L-011 |
