@@ -88,7 +88,7 @@ Design rules worth saying out loud:
 ### 6.1 Preparation (once)
 
 ```powershell
-cd C:\Users\dchennap\repos\UoP_Capston_Project_dilip
+cd <repository folder>
 .venv\Scripts\activate
 pip install -r requirements-dev.txt
 pip install -e . --no-deps

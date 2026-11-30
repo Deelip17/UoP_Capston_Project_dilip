@@ -1,6 +1,6 @@
 # UNIT 6 PLAN: Full System Integration, Performance Evaluation and Deployment Planning
 
-**Version:** 1.0 (planning, no code yet) · **Date:** 15 Nov 2026 · **Extends:** `IMPLEMENTATION_PLAN.md` §1 (Unit 6), `UNIT5_PLAN.md` (same format) · **Code work happens in:** `C:\Users\dchennap\repos\UoP_Capston_Project_dilip`, branch `develop` (ADR-028)
+**Version:** 1.0 (planning, no code yet) · **Date:** 15 Nov 2026 · **Extends:** `IMPLEMENTATION_PLAN.md` §1 (Unit 6), `UNIT5_PLAN.md` (same format) · **Code work happens in:** the repository folder, branch `develop` (ADR-028)
 **Instruction file:** `01_UNIT_INSTRUCTIONS/Unit06_Integration_Feature_Completion_Evaluation.md`
 **Two deliverables (two Word documents):**
 1. **Parts A to C** (one document): A System Integration and Feature Completion, B System Evaluation and Metrics Reporting, C Deployment and Configuration Planning. The instruction file gives two different minimums (1,000 and 1,200 words) and a maximum of 1,500, excluding references and title; **target 1,300 to 1,450** so both are satisfied. Double-spaced Times New Roman 12 pt; all code and output screenshots inside the document, captioned.

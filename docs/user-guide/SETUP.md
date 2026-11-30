@@ -14,7 +14,7 @@ Covers a clean machine to a working environment. Related: NFR-26 (Windows and Li
 ## 2. Create the environment (inside the repository, never in OneDrive)
 
 ```text
-cd C:\Users\dchennap\repos\UoP_Capston_Project_dilip
+cd <repository folder>
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip

@@ -1,6 +1,6 @@
 # UNIT 7 PLAN: System Testing, Maintenance Planning and Initial Project Report
 
-**Version:** 1.0 (planning, no code yet) · **Date:** 16 Nov 2026 · **Extends:** `IMPLEMENTATION_PLAN.md` §1 (Unit 7), `UNIT6_PLAN.md` (same format) · **Code work happens in:** `C:\Users\dchennap\repos\UoP_Capston_Project_dilip`, branch `develop` (ADR-028)
+**Version:** 1.0 (planning, no code yet) · **Date:** 16 Nov 2026 · **Extends:** `IMPLEMENTATION_PLAN.md` §1 (Unit 7), `UNIT6_PLAN.md` (same format) · **Code work happens in:** the repository folder, branch `develop` (ADR-028)
 **Instruction file:** `01_UNIT_INSTRUCTIONS/Unit07_Testing_Maintenance_Documentation.md`
 **Two deliverables (two Word documents):**
 1. **Parts A and B** (one document): A System Testing and Documentation (system testing, test documentation, evaluation), B System Maintenance Plan (maintenance strategy, maintenance documentation, risk identification and mitigation). 1,000 to 1,500 words excluding references and title; **target 1,300 to 1,450**. Double-spaced Times New Roman 12 pt; all code and output screenshots inside, captioned.
