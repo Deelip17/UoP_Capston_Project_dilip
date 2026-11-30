@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-29",
+  "version": "1.0.0-rc1",
+  "machine": {
+    "system": "Windows",
+    "cpus": 12,
+    "python": "3.12.10"
+  },
+  "levels": [
+    {
+      "name": "unit",
+      "tests": 1409,
+      "passed": 1409,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 219.6,
+      "failures": []
+    },
+    {
+      "name": "acceptance",
+      "tests": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 83.0,
+      "failures": []
+    },
+    {
+      "name": "integration",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 237.3,
+      "failures": []
+    },
+    {
+      "name": "system",
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 439.4,
+      "failures": []
+    }
+  ],
+  "regression": {
+    "golden": {
+      "cases_approved": 54,
+      "categories": {
+        "locator": 33
+      },
+      "failed": 33,
+      "healing_proposed": 1,
+      "passed": 21,
+      "requirements": 20,
+      "results": 54,
+      "scripts": 54
+    },
+    "current": {
+      "requirements": 20,
+      "cases_approved": 54,
+      "scripts": 54,
+      "results": 54,
+      "passed": 21,
+      "failed": 33,
+      "healing_proposed": 1,
+      "categories": {
+        "locator": 33
+      }
+    },
+    "differences": []
+  },
+  "stability": {
+    "runs": 5,
+    "stable": true,
+    "notes": [],
+    "tests": 54,
+    "seconds": [
+      177.4,
+      178.5,
+      176.5,
+      176.0,
+      176.0
+    ]
+  },
+  "performance": {
+    "report": {
+      "runs": 10,
+      "median_s": 2.33,
+      "p95_s": 2.48,
+      "max_s": 2.48
+    },
+    "dashboard": {
+      "runs": 10,
+      "median_s": 3.17,
+      "p95_s": 3.47,
+      "max_s": 3.47
+    }
+  },
+  "scaling": {
+    "workers_1": 90.0,
+    "workers_4": 43.2,
+    "speedup": 2.08
+  }
+}
