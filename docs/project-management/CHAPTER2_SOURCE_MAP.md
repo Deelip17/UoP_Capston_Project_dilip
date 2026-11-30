@@ -4,6 +4,8 @@
 
 **Purpose.** Chapter 2 of the Unit 7 report needs about **1,800 words** (3,000 in the final report) written only from sources you have read and verified. Today the skeleton cites 16 scholarly sources at **abstract level only**, and eight places say `[SOURCE NEEDED]`. This file tells you which sources to read in full, what to look for, which slots are empty, where to search, and how to verify a new source before it is cited.
 
+> **Decision 30 Nov 2026 (author):** Chapter 2 is not a blocker. The two additional candidate sources (S3 Korraprolu et al., S5 Zhang et al.) are dropped; no REF-117 or REF-118 is added. Chapter 2 is written from the sources already Verified in the register that the author has read, claims only what they say, and states the thin literature on requirements-to-test generation and failure triage as a limit of the review. Sections 5 to 8 below are kept as background only.
+
 ## 1. O-10 in plain words
 
 **O-10 = "How many sources beyond the course readings may the report use, and how deep should the literature review be?"** Two rules pull in different directions:

@@ -36,3 +36,6 @@ dist/
 
 # Local LLM response cache (live provider, ADR-026)
 .aitaf_cache/
+
+# Local-only guide, not published (author decision, 30 Nov 2026)
+docs/user-guide/EXPLAINER_AND_VIDEO_GUIDE.md

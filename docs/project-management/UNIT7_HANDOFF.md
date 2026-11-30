@@ -75,7 +75,7 @@ Unit 7 readings (full records in the author's reference register; cite only thos
 ## 8. Author to-do before submission
 
 1. Take the screenshots in `UNIT7_SCREENSHOT_GUIDE.md` (the evidence session covers the signed-out pages; you run the terminal ones and check each image for personal data).
-2. Do your reading and notes for Chapter 2; verify the two candidate sources; enter instructor feedback; decide O-16 to O-19.
+2. Chapter 2 is not blocked: it uses the sources already verified and read (the two extra candidate sources were dropped); enter instructor feedback; decide O-16 to O-19.
 3. Fill the planned column of the Gantt and any achieved hours you actually recorded.
 4. Run Cowork with the two prompts at the end of the screenshot guide, then review both documents yourself (ADR-009).
 5. Check word counts: document 1 inside 1,000 to 1,500, Part C inside 8,000 to 12,000.

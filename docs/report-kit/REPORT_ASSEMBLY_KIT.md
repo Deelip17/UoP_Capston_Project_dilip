@@ -7,7 +7,7 @@
 1. Take the numbers only from section 3 (facts sheet). If a number is not there, find it in the file named beside it; never from memory.
 2. Take chapter content from section 2, in that order of sources.
 3. Use `GLOSSARY.md` for terms and the abbreviation list; use "targets" for planned numbers and "results" only for measured ones.
-4. Cite only references with a Verified record in the author's reference register (ADR-009). The two candidate sources for requirements-to-test generation and failure triage are not usable until the author verifies them.
+4. Cite only references with a Verified record in the author's reference register (ADR-009). The two extra candidate sources (requirements-to-test generation, failure triage) were dropped on 30 Nov 2026; do not cite them.
 5. Every AI-drafted paragraph is reviewed by the author before submission.
 
 ## 2. Chapter map and word budget (Part C, target about 9,500 to 10,500 words)
@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 | Abstract | 250 | Section 3 below | Write last; measured numbers and the limits | to write |
 | Ch 1 Introduction | 1,200 | Unit 1 and Unit 2 revised documents; `docs/requirements/` | Align to objectives O1 to O8; scope and limits as built | to revise |
-| Ch 2 Literature review | 1,800 | `CHAPTER2_SOURCE_MAP.md` and the author's reading notes | Only from sources read and verified; comparison table and research gap | **blocked on the author's reading** |
+| Ch 2 Literature review | 1,800 | `CHAPTER2_SOURCE_MAP.md` and the author's reading notes | Only from sources read and verified; comparison table and research gap | to write from verified, read sources; **not a blocker** (decision 30 Nov 2026) |
 | Ch 3 System design and methodology | 1,800 | `docs/architecture/`, `docs/cicd`, `GIT_STRATEGY.md`, `docs/user-guide/DEPLOYMENT.md` | Label each control Implemented, Designed-only, Inherited or Out of scope | to revise |
 | Ch 4 Results and evaluation | 2,300 | `evaluation/results/RESULTS.md`, `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md`, `DEFECT_LOG.md` | Keep tuned and independent results apart; state mock versus live | to revise |
 | Ch 5 Discussion | 1,300 | Chapter 4, `MAINTENANCE_PLAN.md`, limitations in `DEFECT_LOG.md` | Compare with Chapter 2; maintenance implications | to revise |

@@ -5,7 +5,7 @@ Start any new session, tool or login by reading this file. It is self-contained 
 ## 1. Where the project stands
 
 - Project: AITAF, an AI-powered test automation framework (MSIT Capstone). Branch `develop`; last code commit `52553fc` (U7-3). CI and Integration are both green on it.
-- Latest release candidate: `v1.0.0-rc1` (Unit 6). Next planned: `1.0.0-rc2` at the end of Unit 7.
+- Latest release candidate: `v1.0.0-rc2` (30 Nov 2026, CI, Integration and Release green). Unit 7 slices U7-0 to U7-8 are built; what remains is the author's work (section 7). Decisions of 30 Nov: NFR-23 stays as limitation L-011; the two extra Chapter 2 candidate sources are dropped and Chapter 2 is not a blocker (section 7, item 1).
 - Unit 7 deliverables (written later by a document assistant from the handoff files, then reviewed by the student): Document 1 = Parts A and B (system testing and test documentation, evaluation, maintenance plan; 1,300 to 1,450 words); Document 2 = Part C, initial project report, Chapters 1 to 6 (about 9,500 to 10,500 words).
 
 ## 2. Unit 7 slices
@@ -67,12 +67,11 @@ The last command needs Chromium and takes about 10 minutes. Push to `develop` an
 
 ## 7. Student tasks that need no AI tool (do these while waiting)
 
-1. Read the six core Chapter 2 papers and fill the reading notes (`CHAPTER2_SOURCE_MAP.md`, section 6).
-2. Verify one source each for requirements-to-test generation (candidate: Korraprolu et al., ISEC 2025) and failure triage (candidate: Zhang et al., ICSE 2022) on the publisher's page, then send the verified records so they can be added as REF-117 and REF-118.
-3. Enter the instructor feedback from Units 3 to 6 (O-18); decide the due dates (O-16, O-17); confirm ADR-045 to ADR-049 (O-19).
-4. Unit 6 documents: run the update prompt, then the review prompt, in the document assistant.
-5. Check every screenshot for privacy (no bookmarks, names or keys) before it is registered.
-6. Usability check Q5: a keyboard-only pass and a 200% zoom pass over the report and the Dashboard.
+1. Chapter 2: write it only from sources the author has read and that are Verified in the reference register. The two extra candidate sources (requirements-to-test generation, failure triage) were dropped on 30 Nov 2026; the text states that literature on those two topics is thin instead (`CHAPTER2_SOURCE_MAP.md`).
+2. Enter the instructor feedback from Units 3 to 6 (O-18); decide the due dates (O-16, O-17); confirm ADR-045 to ADR-049 (O-19).
+3. Unit 6 documents: run the update prompt, then the review prompt, in the document assistant.
+4. Check every screenshot for privacy (no bookmarks, names or keys) before it is registered.
+5. Usability check Q5: a keyboard-only pass and a 200% zoom pass over the report and the Dashboard.
 
 ## 8. Prompt to paste into the new tool or session (open the repository folder)
 
