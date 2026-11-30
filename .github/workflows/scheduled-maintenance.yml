@@ -1,0 +1,51 @@
+name: Scheduled maintenance
+
+# Preventive maintenance (ADR-049): every Monday check the pinned dependencies for known
+# vulnerabilities and newer versions, and run the default tests on the current runner image.
+# Also runs once when this file changes, and on request. Mock provider only; no secrets.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    paths: [".github/workflows/scheduled-maintenance.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LLM_PROVIDER: mock
+
+jobs:
+  health:
+    name: dependency and test health
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt -r requirements-report.txt
+      - name: Vulnerability audit
+        run: |
+          mkdir -p reports
+          pip-audit -r requirements.txt -f json -o reports/pip-audit.json
+      - name: Newer versions available (information, never fails the run)
+        run: pip list --outdated --format=columns | tee reports/outdated.txt || true
+      - name: Default tests
+        run: python -m pytest -q
+      - name: Keep the findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maintenance-findings
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30

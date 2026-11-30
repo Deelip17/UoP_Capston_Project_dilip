@@ -5,6 +5,7 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Unit 7 slice U7-6: maintenance plan (`docs/maintenance/MAINTENANCE_PLAN.md`), release checklist, Dependabot configuration for pip and GitHub Actions, issue templates for bugs, enhancements and change requests, and a weekly `scheduled-maintenance.yml` (vulnerability audit, outdated list, default tests).
 - Unit 7 slice U7-5: the defect log names a commit for every fixed defect, summarises defects by severity and by the test level that found them, and lists the requirements not fully met; `tests/unit/quality/test_defect_log.py` keeps it traceable.
 - Unit 7 slice U7-4: `scripts/run_test_levels.py` (logic in `aitaf.quality.levels`) runs the unit, acceptance, integration and system levels, compares a full pipeline run with the committed golden run (`evaluation/golden/golden_run.json`), repeats the pipeline five times (NFR-08), times report and Dashboard over ten runs (NFR-01) and 1 versus 4 workers (NFR-23), and writes `TEST_SUMMARY_REPORT.md`. Result: all 1,466 tests pass, outcomes identical in five runs, p95 3.47 s, speed-up 2.08x (target 2.5x, not met).
 - Unit 7 slice U7-3: acceptance tests, one per functional requirement (`tests/acceptance/` and `tests/system/test_acceptance_browser.py`, marker `acceptance`), and the generator `aitaf.quality.acceptance_matrix` that writes `docs/project-management/ACCEPTANCE_MATRIX.md` (34 of 39 requirements met, 5 partly met).

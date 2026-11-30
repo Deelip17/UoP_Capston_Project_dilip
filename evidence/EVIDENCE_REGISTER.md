@@ -46,6 +46,7 @@
 | E07c | Unit 6: CI run #47 summary on the release-candidate commit 86a6095, all jobs green (Ubuntu and Windows) | unit06/screenshots/E07_ci_summary.png | 16 Nov 2026 | Unit 6 D |
 | E17d | Public repository home signed out. **Do not use in the Unit 6 documents as it stands:** it shows the `main` branch, whose README still says no source code has been written and a stale contributor entry (`claude`); `main` holds only the Unit 3 baseline until submission | unit06/screenshots/E17_repo_home.png | 16 Nov 2026 | not used |
 | E16 | Test summary: counts per level (1,466 tests, all passed), golden-run regression, 5 identical full runs, report and Dashboard timing, 1 versus 4 workers (NFR-23 not met); written by `scripts/run_test_levels.py` | unit07/E16_test_summary/ and docs/project-management/TEST_SUMMARY_REPORT.md | 29 Nov 2026 | Unit 7 Part A |
+| E16a | Maintenance automation: Dependabot configuration, issue templates and the first run of `scheduled-maintenance.yml` (screenshot of the Actions run to be taken by the student) | .github/ and docs/maintenance/ | 30 Nov 2026 | Unit 7 Part B |
 
 Screenshot note (15 Nov 2026): the Unit 5 GitHub screenshots were captured signed out with Playwright; the thin URL banner at the top of each image was injected because Playwright does not capture the browser address bar. Code shots show the `develop` branch (code identical to tag v0.5.0).
 
