@@ -2,7 +2,7 @@ name: Scheduled maintenance
 
 # Preventive maintenance (ADR-049): every Monday check the pinned dependencies for known
 # vulnerabilities and newer versions, and run the default tests on the current runner image.
-# Also runs once when this file changes, and on request. Mock provider only; no secrets.
+# Also runs once when this file changes, and on request. Mock provider only, nothing confidential is used.
 
 on:
   schedule:
