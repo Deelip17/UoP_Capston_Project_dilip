@@ -610,3 +610,13 @@ def test_output_says_how_many_calls_fell_back_when_only_some_did(
     out = capsys.readouterr().out
     assert "AI-generated output from gpt-test" in out
     assert "1 of 2 call(s) fell back to the mock" in out
+
+
+@pytest.mark.whitebox
+def test_a_path_inside_the_working_folder_is_shown_relative(tmp_path: Path) -> None:
+    """The execute summary must not print the user's folder names on screen (demo hygiene)."""
+    from aitaf.cli import _shown
+
+    inside = Path.cwd() / "reports" / "runs"
+    assert _shown(inside) == Path("reports") / "runs"
+    assert _shown(tmp_path) == tmp_path

@@ -99,6 +99,14 @@ def _output_note(settings: Settings) -> str:
     )
 
 
+def _shown(path: Path) -> Path:
+    """The path relative to the current folder when it lies inside it, else unchanged."""
+    try:
+        return path.relative_to(Path.cwd())
+    except ValueError:
+        return path
+
+
 def _run_note(settings: Settings, repo: Repository, run_id: str) -> str:
     """The output label, corrected by what the audit shows: calls that fell back to the mock."""
     base = _output_note(settings)
@@ -633,7 +641,7 @@ def _execute(settings: Settings, args: argparse.Namespace) -> int:
         )
     print(
         f"summary: {summary.passed} passed, {summary.failed} failed, {summary.errors} errors, "
-        f"{summary.skipped} skipped; evidence in {config.evidence_dir}"
+        f"{summary.skipped} skipped; evidence in {_shown(config.evidence_dir)}"
     )
     if args.heal:
         rate = summary.healing_success_rate

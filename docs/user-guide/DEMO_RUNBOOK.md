@@ -52,7 +52,7 @@ Say: "I approve test cases one by one. For the demo I will now use a shortcut th
 
 ### Scene 3: the whole pipeline (about 2 minutes) rubric B.2 workflow
 
-Run (one command; it takes about 90 seconds, so explain each stage as its output scrolls):
+Run (one command; it takes 95 to 110 seconds, so explain each stage as its output scrolls):
 
 ```
 python -m aitaf run --input data/requirements/demo_requirements.md --db reports/demo/full.db --out-dir reports/demo/full_out --demo-shop --approve-all --heal --mutation M-password-id --mutation M-password-class --mutation M-password-xpath
@@ -112,6 +112,7 @@ Say: "Technical strengths: a human gate before anything runs; healing proposes a
 | A command hangs more than 3 minutes | Ctrl+C, run `.\scripts\demo_reset.ps1`, repeat the scene; cut the pause when editing |
 | Numbers differ from this file | The mock provider is deterministic; check you used the exact commands and `data/requirements/demo_requirements.md` |
 | Port or antivirus prompt appears | The shop binds to 127.0.0.1 only; allow it, or re-record the scene |
+| JSON log lines appear after `review` or `approve-heal` | Normal: the structured audit log. Say "each decision is also written to the audit log" and carry on |
 | You said something wrong | Pause, restart the sentence, cut the mistake in editing |
 
 ## 4. Optional: the same run with a live model (only if you want it, costs a few cents)
