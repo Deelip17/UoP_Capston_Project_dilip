@@ -47,7 +47,10 @@ def test_heal_with_a_baseline_repairs_the_test_and_reports_the_rate(
     out = capsys.readouterr().out
     assert code == 0
     assert "PASSED" in out and "attempts=2" in out and "healed=1" in out
-    assert "healing: 1 requested, 1 test(s) passed after healing, success rate 100%" in out
+    assert (
+        "healing: 1 request(s), 1 repair(s) proposed (100% of requests), "
+        "1 test(s) passed with a proposed repair applied" in out
+    )
     with sqlite3.connect(tmp_path / "x.db") as conn:
         events = conn.execute("SELECT record FROM healing_events").fetchall()
     assert len(events) == 2 and any('"outcome":"proposed"' in e[0].replace(" ", "") for e in events)
@@ -69,7 +72,10 @@ def test_without_a_baseline_the_heal_request_is_made_but_not_granted(
     code = execute(tmp_path, "--heal")
     out = capsys.readouterr().out
     assert code == 1
-    assert "healing: 1 requested, 0 test(s) passed after healing" in out
+    assert (
+        "healing: 1 request(s), 0 repair(s) proposed (0% of requests), "
+        "0 test(s) passed with a proposed repair applied" in out
+    )
 
 
 @pytest.mark.whitebox

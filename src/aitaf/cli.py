@@ -638,8 +638,9 @@ def _execute(settings: Settings, args: argparse.Namespace) -> int:
     if args.heal:
         rate = summary.healing_success_rate
         print(
-            f"healing: {summary.heal_attempts} requested, {summary.healed} test(s) passed after "
-            f"healing, success rate {'n/a' if rate is None else f'{rate:.0%}'}; events are "
+            f"healing: {summary.heal_attempts} request(s), {summary.heal_proposed} repair(s) "
+            f"proposed ({'n/a' if rate is None else f'{rate:.0%}'} of requests), "
+            f"{summary.healed} test(s) passed with a proposed repair applied; events are "
             "proposed and need approval"
         )
     return EXIT_OK if summary.all_passed else EXIT_FAILURE

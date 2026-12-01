@@ -85,6 +85,7 @@ class RunSummary:
     duration_ms: int = 0
     junit_path: Path = Path()
     heal_attempts: int = 0
+    heal_proposed: int = 0
 
     def _count(self, status: str) -> int:
         return sum(1 for test in self.executed if test.status == status)
@@ -112,8 +113,12 @@ class RunSummary:
 
     @property
     def healing_success_rate(self) -> float | None:
-        """Healed tests divided by healing requests; None if healing was never asked."""
-        return self.healed / self.heal_attempts if self.heal_attempts else None
+        """Healing requests answered with a proposed repair, over all requests (never above 1).
+
+        Tests that passed because one repair was applied are counted separately in ``healed``:
+        one repair can fix many tests, so dividing tests by requests could exceed 100% (D-010).
+        """
+        return self.heal_proposed / self.heal_attempts if self.heal_attempts else None
 
     @property
     def all_passed(self) -> bool:
@@ -379,6 +384,7 @@ class ExecutionEngine:
                 )
             )
             if result.status is HealStatus.HEALED and result.strategy is not None:
+                summary.heal_proposed += 1
                 decided[(page, name)] = (result.strategy, result.confidence)
                 proposals.append((nodeid, page, name, result.strategy, result.confidence))
         if not proposals:

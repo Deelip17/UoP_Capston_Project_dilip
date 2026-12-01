@@ -15,6 +15,7 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | D-007 | Unit 6, 16 Nov | Release workflow on the first `v1.0.0-rc1` tag | The release guard refused the tag: the package version was still 0.5.0 and the changelog had no `1.0.0-rc1` section | medium | fixed (Unit 6) | Version `1.0.0-rc1`, changelog section, tag re-created at 86a6095 | `tests/unit/quality/test_release.py` |
 | D-008 | Unit 6, 16 Nov | CI lint job on three commits | mypy failed in CI (optional charts library and pandas stubs missing there) while it passed locally | low | fixed (Unit 6) | mypy override for both libraries (commit 90cc1ed) | CI lint job |
 | D-009 | Unit 7, 16 Nov | System scenario S4 (provider outage), tried by hand before the test was written | When the live provider was down, `aitaf analyze` printed "AI-generated output from gpt-4o-mini via OpenAI" although every call had fallen back to the mock; the label was fixed from the settings and ignored the audit (NFR-30) | high | fixed (Unit 7) | The label is computed from the audit: all calls fell back gives "mock-generated output: the live provider failed on all N call(s)..."; some gives "k of N call(s) fell back to the mock"; applied to analyze, generate, script, diagnose and heal (commit af69a81) | `tests/unit/test_cli.py::test_output_is_not_labelled_live_when_every_call_fell_back_to_the_mock`, `::test_output_says_how_many_calls_fell_back_when_only_some_did`, system scenario S4 |
+| D-010 | Unit 8, 1 Dec | Demonstration run for the video (read the console line, not a test) | The execute command printed "healing: 7 requested, 15 test(s) passed after healing, success rate 214%": the rate divided passed tests by healing requests, and one repair can fix many tests, so it could exceed 100% | medium | fixed (Unit 8) | The rate is now requests answered with a proposed repair over all requests, never above 100%; the line also states the number of tests that passed with a proposed repair applied (commit shown in the progress log) | `tests/unit/execution/test_runner_healing.py::test_one_repair_that_fixes_two_tests_never_gives_a_rate_above_one_hundred_percent` |
 
 ## Known limitations (not fixed; stated in the documents)
 
@@ -36,8 +37,8 @@ Every entry comes from a real finding and names the commit or the stated limitat
 
 | Measure | Count |
 |---|---|
-| Defects logged | 9 (D-001 to D-009) |
-| By severity | 4 high (D-001, D-002, D-006, D-009), 3 medium (D-003, D-005, D-007), 2 low (D-004, D-008) |
+| Defects logged | 10 (D-001 to D-010) |
+| By severity | 4 high (D-001, D-002, D-006, D-009), 4 medium (D-003, D-005, D-007, D-010), 2 low (D-004, D-008) |
 | Open defects | 0 |
 | Known limitations | 11 (L-001 to L-011) |
 
@@ -51,6 +52,7 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | System tests (U7-2) | D-009 | none |
 | Acceptance tests (U7-3) | none | L-008, L-009, L-010 |
 | Test-level runner (U7-4) | none | L-011 (NFR-23 not met) |
+| Demo preparation (U8-1) | D-010 | none |
 
 Reading the table honestly: the acceptance and runner levels found limits, not new defects, and only one defect came from the system tests. The fixes came mainly from reviewing the output as a user; that is also a reason the five partly-met requirements in `ACCEPTANCE_MATRIX.md` matter more than the defect count.
 

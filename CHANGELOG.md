@@ -4,6 +4,12 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+- Demo hardening (U8-1): `data/requirements/demo_requirements.md`, `scripts/demo_preflight.py` (machine check before recording), `scripts/demo_reset.ps1`, `scripts/demo_db_summary.py`, and `docs/user-guide/DEMO_RUNBOOK.md` with scene-by-scene commands and narration; the README quick start now runs the whole pipeline.
+
+### Fixed
+- Defect D-010: the healing line of `aitaf execute` could print a success rate above 100% (passed tests divided by requests); the rate is now repairs proposed over requests, and the line states how many tests passed with a proposed repair applied.
+
 ### Changed
 - Maintenance plan risk table now has probability, impact and a response type (avoid, mitigate, transfer, accept) for each risk; a test checks every row.
 

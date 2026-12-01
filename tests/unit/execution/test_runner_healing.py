@@ -328,3 +328,18 @@ def test_two_tests_with_the_same_broken_locator_cost_one_healing_request(
     summary = ExecutionEngine(repo, healer=healer).execute(config(root, tmp_path))
     assert len(healer.calls) == 1 and summary.heal_attempts == 1
     assert summary.passed == 2 and summary.healed == 2
+
+
+@pytest.mark.blackbox
+def test_one_repair_that_fixes_two_tests_never_gives_a_rate_above_one_hundred_percent(
+    repo: InMemoryRepository, tmp_path: Path
+) -> None:
+    """D-010: the rate counted passed tests over requests, so 2 tests and 1 request gave 200%."""
+    root = project(
+        tmp_path, {"test_login": LOGIN_TEST, "test_login_again": LOGIN_TEST}, ID_MUTATED_DOM
+    )
+    summary = ExecutionEngine(repo, healer=StubHealer(HEALED_TO_NEW_ID)).execute(
+        config(root, tmp_path)
+    )
+    assert (summary.heal_attempts, summary.heal_proposed, summary.healed) == (1, 1, 2)
+    assert summary.healing_success_rate == 1.0

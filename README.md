@@ -32,19 +32,14 @@ Technology: Python 3.12, Playwright, Selenium, PyTest, OpenAI API, SQLite, Panda
 ```
 python -m venv .venv
 .venv\Scripts\activate            # Windows; on Linux or macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt -r requirements-report.txt
 pip install -e . --no-deps
-python -m aitaf analyze --input data/requirements/sample_requirements.md --db demo.db
-python -m aitaf generate --db demo.db
-python -m aitaf review --db demo.db --list
-python -m aitaf review --db demo.db --approve <TC-ID from the list>
-python -m aitaf script --db demo.db --out-dir generated_tests
-python -m aitaf metrics --db demo.db
-python -m aitaf heal --before data/dom/login_before.html --after data/dom/login_all_changed.html --primary id=login-button --fallback "css=button[type=submit]"
-pytest
+python -m playwright install chromium
+python scripts/demo_preflight.py
+python -m aitaf run --input data/requirements/demo_requirements.md --db reports/demo/full.db --out-dir reports/demo/full_out --demo-shop --approve-all --heal --mutation M-password-id --mutation M-password-class --mutation M-password-xpath
 ```
 
-`run`, `execute`, `diagnose` and `report` are placeholders that exit with code 3. Setup details, including an optional API key, are in [docs/user-guide/SETUP.md](docs/user-guide/SETUP.md).
+The last command runs the whole pipeline (about 90 seconds) on a local demo shop: requirements in, test cases, Playwright scripts, execution with healing, failure analysis, an HTML and Markdown report and a Dashboard under `reports/demo/full_out`. Without `--approve-all` it stops at the human gate. Approve a proposed locator repair with `python -m aitaf approve-heal --db reports/demo/full.db`. The step-by-step demonstration is in [docs/user-guide/DEMO_RUNBOOK.md](docs/user-guide/DEMO_RUNBOOK.md); setup details, including an optional API key, are in [docs/user-guide/SETUP.md](docs/user-guide/SETUP.md); the tests are described in [tests/README.md](tests/README.md).
 
 ## Branching
 
