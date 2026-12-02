@@ -114,6 +114,8 @@ Say: "I switched on three changes to the password field of the shop, so any save
 
 **Do (Terminal A):** `python -m aitaf analyze --input data/requirements/demo_requirements.md --db reports/demo/steps.db`
 
+**Note:** the database file `reports/demo/steps.db` does not exist yet; this command creates it (and any missing folders), and every later stage adds rows to the same file. Check with `dir reports\demo`. If it is not there, your terminal was not opened in the repository folder (section 2).
+
 **You see:** one line per requirement: `READY REQ-… High …` (seven), one `FLAGGED REQ-19FA39BD High` with `- vague wording: 'fast'`, and `summary: 7 ready, 1 flagged, 0 rejected`.
 
 **Say:** "The Requirement Analyzer breaks each sentence into who does what and the expected outcome, gives it an id and a risk rating (High, Medium), and checks quality. 'Fast' is vague wording, so that requirement is flagged and will get no test. It also masks sensitive text and screens for prompt injection before anything goes to a model. The line at the top says the output came from the mock provider and must be reviewed."
