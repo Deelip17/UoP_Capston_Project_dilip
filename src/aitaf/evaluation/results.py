@@ -46,6 +46,12 @@ def format_figure(figure: Figure) -> str:
     return f"{figure.value:.1f} {figure.unit}"
 
 
+_FLOW_NOTE = (
+    ", page flow: yes, development set: the page-flow rules and format repairs were built "
+    "after seeing results on these requirements, so not independent"
+)
+
+
 def _table(figures: Sequence[Figure]) -> list[str]:
     lines = ["| Metric | Value | Basis |", "|---|---|---|"]
     lines += [f"| {f.label} | {format_figure(f)} | {f.basis} |" for f in figures]
@@ -79,9 +85,10 @@ def build_markdown(
         out.append("")
     out += ["## Script generation (run in Chromium on the unmutated shop)", ""]
     for trial in generation:
+        note = _FLOW_NOTE if "sg-v3" in trial.config else ""
+        context = "yes" if trial.page_context else "no"
         out += [
-            f"**{trial.config}** (provider: {trial.provider}, page context: "
-            f"{'yes' if trial.page_context else 'no'})",
+            f"**{trial.config}** (provider: {trial.provider}, page context: {context}{note})",
             "",
         ]
         out += _table(generation_figures(trial)) + [""]
@@ -101,6 +108,13 @@ def build_markdown(
         "- Rules v2 were changed after seeing the errors on the 50 development failures, so "
         "their score on those 50 is not independent; only the hold-out rows are.",
         "- Test cases were approved by the harness, not by a reviewer.",
+        "- The sg-v3 rows (Unit 8) were produced after the page-flow check, the format repairs and "
+        "the fixes in the script template had been built from the failures of the earlier rows on "
+        "the same requirements: they are development-set results. The live row replayed model "
+        "answers cached from earlier live runs, so its cost column is not the spend; the live "
+        "spend for the Unit 8 investigation was about USD 0.15 (estimated from token counts at "
+        "list prices). Live runs differ from run to run (this one analysed the requirements into "
+        "60 test cases, the earlier ones into 54).",
         "- One demo application and one live run per configuration: no confidence intervals.",
         "",
     ]
@@ -219,7 +233,11 @@ def write_charts(
             ),
         ],
     )
-    _style(ax, "Script generation: without (sg-v1) and with (sg-v2) page context", "%")
+    _style(
+        ax,
+        "Script generation: no page context (sg-v1), page catalogue (sg-v2), page flow (sg-v3)",
+        "%",
+    )
     paths.append(target / "generation.png")
     fig.savefig(paths[-1], dpi=200, bbox_inches="tight")
     plt.close(fig)
@@ -246,6 +264,8 @@ def write_results(
         if (folder / f"classification_{key}.csv").exists()
     }
     generation = read_generation_csv(folder / "generation.csv")
+    if (folder / "generation_v3.csv").exists():  # Unit 8: page-flow rows, kept in their own file
+        generation += read_generation_csv(folder / "generation_v3.csv")
     latency = read_latency_csv(folder / "latency.csv")
     written = [folder / "RESULTS.md"]
     written[0].write_text(

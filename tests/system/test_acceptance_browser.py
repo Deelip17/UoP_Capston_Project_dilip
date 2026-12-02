@@ -30,8 +30,9 @@ def test_at_fr12_generated_playwright_scripts_pass_a_syntax_check_and_execute_on
     """AT-FR-12: a generated script passes a syntax check and executes on the sample application.
 
     PARTLY: every script compiles and every script executes, but only the share that passed
-    or failed on an assertion ran as designed; the rest failed on a missing locator (objective
-    O2, target 80%, not met: defect log L-006).
+    or failed on an assertion ran as designed; the rest failed on a missing element (objective
+    O2, target 80%: met only by the mock on the development set, 55.2% with the live model;
+    defect log L-006 and L-013).
     """
     assert run_a.process.returncode == 0, run_a.process.stdout[-800:]
     scripts = run_a.out / "scripts"

@@ -165,6 +165,12 @@ def build_parser() -> argparse.ArgumentParser:
                 help="baseline HTML snapshots of the application: the model may use only "
                 "the elements found there (page catalogue)",
             )
+            stage.add_argument(
+                "--no-page-flow",
+                action="store_true",
+                help="do not tell the model which click opens which page and do not check the "
+                "page order of the steps (the earlier sg-v2 behaviour, for comparison)",
+            )
     _add_execute_options(commands.choices["execute"])
     _add_diagnose_options(commands.choices["diagnose"])
     _add_report_options(commands.choices["report"])
@@ -402,6 +408,7 @@ def _script(settings: Settings, args: argparse.Namespace) -> int:
             output_dir=Path(args.out_dir),
             metrics=metrics,
             catalogue=catalogue,
+            page_flow=False if args.no_page_flow else None,
         )
         result = generator.generate(cases, repo.list_test_data(run_id))
         note = _run_note(settings, repo, run_id)

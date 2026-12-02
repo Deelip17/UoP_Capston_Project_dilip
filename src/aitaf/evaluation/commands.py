@@ -63,7 +63,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     generate.add_argument("--requirements", default="data/requirements/shop_requirements.md")
     generate.add_argument("--pages", default="data/dom/shop", help="baseline page snapshots")
-    generate.add_argument("--live", action="store_true", help="also run both on the live model")
+    generate.add_argument("--live", action="store_true", help="also run the live-model rows")
+    generate.add_argument(
+        "--only", help="run only the configurations whose name starts with this (for example sg-v3)"
+    )
     generate.add_argument("--cache-dir", help="response cache for live runs")
     generate.add_argument("--out", default=f"{DEFAULT_RESULTS}/generation.csv", help="raw CSV")
     generate.add_argument("--keep-db", help="keep the database of the last mock run (for latency)")
@@ -174,18 +177,32 @@ def _classify(args: argparse.Namespace, factory: GatewayFactory | None) -> int:
 
 
 def _generate(args: argparse.Namespace) -> int:
-    configs = [("sg-v1 mock", None, False), ("sg-v2 mock", args.pages, False)]
+    # (name, page snapshots, live model, page flow): sg-v1 has no page context, sg-v2 has the
+    # page catalogue, sg-v3 adds the page flow (Unit 8, defect D-011)
+    configs: list[tuple[str, str | None, bool, bool]] = [
+        ("sg-v1 mock", None, False, False),
+        ("sg-v2 mock", args.pages, False, False),
+        ("sg-v3 mock", args.pages, False, True),
+    ]
     if args.live:
-        configs += [("sg-v1 live", None, True), ("sg-v2 live", args.pages, True)]
+        configs += [
+            ("sg-v1 live", None, True, False),
+            ("sg-v2 live", args.pages, True, False),
+            ("sg-v3 live", args.pages, True, True),
+        ]
+    if args.only:
+        configs = [c for c in configs if c[0].startswith(args.only)]
+    last_mock = next((c[0] for c in reversed(configs) if not c[2]), None)
     trials = []
-    for name, pages, live in configs:
+    for name, pages, live, flow in configs:
         trial = run_generation_trial(
             name,
             pages_dir=pages,
             requirements=args.requirements,
             live=live,
             cache_dir=args.cache_dir,
-            keep_db=args.keep_db if name == "sg-v2 mock" else None,
+            keep_db=args.keep_db if name == last_mock else None,
+            page_flow=flow,
         )
         trials.append(trial)
         print(

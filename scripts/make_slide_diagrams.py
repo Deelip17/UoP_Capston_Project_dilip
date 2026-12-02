@@ -5,6 +5,8 @@ The content follows ``docs/architecture/04_COMPONENT_ARCHITECTURE.md`` (layers, 
 ``src/aitaf/healing/README.md`` (the healing ladder).
 """
 
+# ruff: noqa: E501  (HTML strings are kept readable, not wrapped)
+
 from __future__ import annotations
 
 from pathlib import Path

@@ -12,8 +12,8 @@ Every generated file is checked by an AST allow-list before anything is written 
 |---|---|---|
 | `generator` | `ScriptGenerator`, `ScriptGenerationResult` | FR-12, FR-13, FR-14, FR-16, FR-30 |
 | `validator` | `validate_script`, `assert_valid` (AST allow-list) | FR-15, NFR-11 |
-| `plan`, `templates`, `prompts` | Plan schema, Playwright and Selenium templates, versioned prompts `sg-v1` (no page context) and `sg-v2` (with a page catalogue) | FR-14, NFR-10, NFR-22 |
-| `catalogue` | `PageCatalogue`: the elements of the application's baseline HTML snapshots (id, class, test hook, text), the prompt block, and `check_plan`, which rejects a plan that names anything not on the pages | FR-12, FR-14, FR-16, NFR-10 |
+| `plan`, `templates`, `prompts` | Plan schema, Playwright and Selenium templates, versioned prompts `sg-v1` (no page context), `sg-v2` (with a page catalogue) and `sg-v3` (the catalogue also says which click opens which page) | FR-14, NFR-10, NFR-22 |
+| `catalogue` | `PageCatalogue`: the elements of the application's baseline HTML snapshots (id, class, test hook, text, and where a link or form leads), the prompt block, and `check_plan`, which rejects a plan that names anything not on the pages and, with page flow, a step that uses an element of a page the browser has already left | FR-12, FR-14, FR-16, NFR-10 |
 | `files` | `safe_write` | NFR-11 |
 | `mock_responder` | Deterministic stand-in for the model | FR-36 |
 
@@ -28,6 +28,6 @@ Every generated file is checked by an AST allow-list before anything is written 
 ## Not built
 
 - Selenium scripts are still only run against a fake driver.
-- The catalogue lists elements that have an id or a test hook; elements without either cannot be targeted. Page structure beyond the flow order, and login state, are not described to the model.
+- The catalogue lists elements that have an id or a test hook; elements without either cannot be targeted. Where a GET link or form leads is known from the snapshots (`goes_to` in the prompt, prompt `sg-v3`); where a POST form leads (login, add to cart) is not, and what a page shows after a POST (an empty or full cart) cannot be read from a static snapshot.
 - Credentials never go into a prompt or a generated file (masking and the static validator forbid it); a script that needs a real login therefore needs an environment where sign-in is open (the sample shop's `--open-login`).
 - The mock plans pages by keyword overlap and a fixed rule for reaching a page; it shows the plumbing, not the quality of a real model. Live plans are measured in the evaluation (U6-8).

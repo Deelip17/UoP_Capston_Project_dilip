@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections.abc import Callable
+from typing import Any
 
 from pydantic import BaseModel
 from pydantic import ValidationError as PydanticValidationError
@@ -95,17 +97,48 @@ def sanitize_requirement_text(
     return cleaned
 
 
-def validate_llm_json[T: BaseModel](raw: str, model: type[T]) -> T:
-    """Parse LLM output as JSON and validate it against ``model`` (NFR-10)."""
+_FENCE = re.compile(r"^\s*```[A-Za-z0-9]*\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL)
+MAX_DETAIL_ERRORS = 4
+
+
+def _error_details(exc: PydanticValidationError) -> str:
+    """Where and why the output failed, without echoing the model's own text back (NFR-13)."""
+    parts = []
+    for error in exc.errors()[:MAX_DETAIL_ERRORS]:
+        where = ".".join(str(p) for p in error["loc"]) or "output"
+        parts.append(f"{where}: {error['msg'][:80]}")
+    more = exc.error_count() - len(parts)
+    return "; ".join(parts) + (f"; and {more} more" if more > 0 else "")
+
+
+def validate_llm_json[T: BaseModel](
+    raw: str,
+    model: type[T],
+    *,
+    strip_fences: bool = False,
+    prepare: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+) -> T:
+    """Parse LLM output as JSON and validate it against ``model`` (NFR-10).
+
+    The error says which fields failed (``loc: message``, at most four), so a re-ask can tell
+    the model what to fix. ``strip_fences`` accepts a reply wrapped in a Markdown code fence;
+    ``prepare`` may repair harmless format variants of the parsed object before the strict
+    schema check, which still decides.
+    """
+    if strip_fences and (fenced := _FENCE.match(raw)):
+        raw = fenced.group(1)
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise LlmValidationError(f"LLM output is not valid JSON: {exc.msg}") from exc
     if not isinstance(data, dict):
         raise LlmValidationError("LLM output must be a JSON object")
+    if prepare is not None:
+        data = prepare(data)
     try:
         return model.model_validate(data)
     except PydanticValidationError as exc:
         raise LlmValidationError(
-            f"LLM output does not match the schema: {exc.error_count()} errors"
+            f"LLM output does not match the schema: {exc.error_count()} errors "
+            f"({_error_details(exc)})"
         ) from exc

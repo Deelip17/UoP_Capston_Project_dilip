@@ -152,3 +152,18 @@ def test_headed_and_slow_motion_reach_the_execute_stage_only_when_asked(tmp_path
     plain = FakeStages()
     run_pipeline(quiet, plain)
     assert "--headed" not in next(call for call in plain.calls if call[0] == "execute")
+
+
+@pytest.mark.blackbox
+def test_no_page_flow_reaches_the_script_stage_only_when_asked(tmp_path: Path) -> None:
+    """A presenter can compare scripts before and after the page-flow fix."""
+    args = parse(tmp_path, "--demo-shop", "--approve-all", "--no-page-flow")
+    seed(args.db)
+    stages = FakeStages()
+    assert run_pipeline(args, stages) == 0
+    assert "--no-page-flow" in next(call for call in stages.calls if call[0] == "script")
+    quiet = parse(tmp_path / "plain", "--demo-shop", "--approve-all")
+    seed(quiet.db)
+    plain = FakeStages()
+    run_pipeline(quiet, plain)
+    assert "--no-page-flow" not in next(call for call in plain.calls if call[0] == "script")

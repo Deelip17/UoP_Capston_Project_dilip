@@ -23,7 +23,7 @@ from aitaf.core.llm import LlmGateway
 from aitaf.scriptgen import PageCatalogue, ScriptGenerator
 from aitaf.scriptgen.mock_responder import mock_script_responder
 from aitaf.scriptgen.plan import PlanSchema
-from aitaf.scriptgen.prompts import PROMPT_VERSION_CATALOGUE, build_prompt
+from aitaf.scriptgen.prompts import PROMPT_VERSION_FLOW, build_prompt
 
 SHOP = Path(__file__).resolve().parents[3] / "data" / "dom" / "shop"
 
@@ -156,7 +156,7 @@ def test_generated_locators_all_resolve_on_the_baseline_pages(repo, tmp_path: Pa
     )
     result = generator.generate([make_case()])
     assert not result.rejected and len(result.scripts) == 1
-    assert result.scripts[0].prompt_version == PROMPT_VERSION_CATALOGUE
+    assert result.scripts[0].prompt_version == PROMPT_VERSION_FLOW  # the shop pages show links
     known = {s for e in catalogue.elements() for s in e.strategies()}
     for locator in result.locators:
         assert (locator.primary.kind, locator.primary.value) in known

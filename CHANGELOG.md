@@ -4,6 +4,11 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Fixed
+- Defect D-011: generated scripts used elements of a page the browser had already left (the cart link was clicked before the add buttons of the product list), which caused all 33 failures of the 54-case mock run. The page catalogue now records where links and GET forms lead, prompt `sg-v3` tells the model to follow the page the browser is on, `check_plan(flow=True)` rejects a step on a page that was left or a plan that does not start with `open`, and the model is re-asked with the reason. `--no-page-flow` (on `aitaf script` and `aitaf run`) reproduces the earlier behaviour.
+- Defect D-012: most live-model plans were rejected for their form, not their content. `normalise_plan` repairs locators written as strings, `data-qa` as a strategy kind, hyphenated names and blank targets before the strict checks; schema errors now name the failing fields; a Markdown code fence is accepted for script plans; the script template writes only the arguments each action takes.
+- Executability on the same cases (development set, not independent): mock 38.9% to 83.3% (45 of 54); live gpt-4o-mini 33.3% (8 of 24) to 55.2% (16 of 29). Published sg-v1 and sg-v2 rows are unchanged; the sg-v3 rows are in `evaluation/results/generation_v3.csv` and `RESULTS.md`. Limitation L-013 records what a static snapshot cannot show.
+
 ### Added
 - `--slow-mo-ms` for `aitaf execute` and `aitaf run` (with `--headed`, pauses after every browser action so the run can be followed on screen); `scripts/demo_db_summary.py --table NAME [--fields ...] [--limit N]` shows the rows of a table, expanding stored records; the demo runbook now covers every stage on its own, the healer step by step, the database and the meaning of the evaluation percentages.
 - Demo hardening (U8-1): `data/requirements/demo_requirements.md`, `scripts/demo_preflight.py` (machine check before recording), `scripts/demo_reset.ps1`, `scripts/demo_db_summary.py`, and `docs/user-guide/DEMO_RUNBOOK.md` with scene-by-scene commands and narration; the README quick start now runs the whole pipeline.

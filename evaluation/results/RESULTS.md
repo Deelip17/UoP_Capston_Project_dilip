@@ -158,6 +158,26 @@ Disagreements (label, analysed as, count): environment to assertion_defect: 1; e
 | Test cases turned into scripts | 44.4% (24/54) | scripts that passed static validation and grounding, over approved test cases |
 | API cost of the pipeline | $0.0338 | sum of token costs over all model calls (zero for the mock provider) |
 
+**sg-v3 mock** (provider: mock, page context: yes, page flow: yes, development set: the page-flow rules and format repairs were built after seeing results on these requirements, so not independent)
+
+| Metric | Value | Basis |
+|---|---|---|
+| Script executability | 83.3% (45/54) | scripts that ran their steps without a missing element or runtime error (passed, or failed on an assertion), over scripts generated |
+| Script pass rate | 83.3% (45/54) | generated scripts that passed on the unmutated shop, over scripts generated |
+| Locator validity | 100.0% (12/12) | primary locators that exist on the baseline pages, over generated locators |
+| Test cases turned into scripts | 100.0% (54/54) | scripts that passed static validation and grounding, over approved test cases |
+| API cost of the pipeline | $0.0000 | sum of token costs over all model calls (zero for the mock provider) |
+
+**sg-v3 live** (provider: live, page context: yes, page flow: yes, development set: the page-flow rules and format repairs were built after seeing results on these requirements, so not independent)
+
+| Metric | Value | Basis |
+|---|---|---|
+| Script executability | 55.2% (16/29) | scripts that ran their steps without a missing element or runtime error (passed, or failed on an assertion), over scripts generated |
+| Script pass rate | 51.7% (15/29) | generated scripts that passed on the unmutated shop, over scripts generated |
+| Locator validity | 100.0% (12/12) | primary locators that exist on the baseline pages, over generated locators |
+| Test cases turned into scripts | 48.3% (29/60) | scripts that passed static validation and grounding, over approved test cases |
+| API cost of the pipeline | $0.0000 | sum of token costs over all model calls (zero for the mock provider) |
+
 ## Non-LLM latency
 
 | Metric | Value | Basis |
@@ -172,4 +192,5 @@ Disagreements (label, analysed as, count): environment to assertion_defect: 1; e
 - Live rows are one run each of one small model (gpt-4o-mini); with analyzer prompt ra-v2 (tuned on the same 20 requirements) all 54 test cases reached the script step, and the script generator rejected the plans it could not ground or re-ask. The rates are for that run, not for models in general.
 - Rules v2 were changed after seeing the errors on the 50 development failures, so their score on those 50 is not independent; only the hold-out rows are.
 - Test cases were approved by the harness, not by a reviewer.
+- The sg-v3 rows (Unit 8) were produced after the page-flow check, the format repairs and the fixes in the script template had been built from the failures of the earlier rows on the same requirements: they are development-set results. The live row replayed model answers cached from earlier live runs, so its cost column is not the spend; the live spend for the Unit 8 investigation was about USD 0.15 (estimated from token counts at list prices). Live runs differ from run to run (this one analysed the requirements into 60 test cases, the earlier ones into 54).
 - One demo application and one live run per configuration: no confidence intervals.

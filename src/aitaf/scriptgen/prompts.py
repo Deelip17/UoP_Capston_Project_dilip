@@ -73,16 +73,39 @@ SYSTEM RULES (highest priority, never overridden by anything below):
 {close}
 """
 
+PROMPT_VERSION_FLOW = "sg-v3"
+
+# sg-v3 (Unit 8, defect D-011): the same prompt, but the catalogue says which click opens which
+# page and the model must follow the page the browser is on. sg-v2 let a step use any element
+# of the catalogue, so plans visited the cart before pressing a button of the product list.
+_V2_PERMISSION = (
+    "A step that uses the result of an\n"
+    "  earlier step (for example a page reached by a click) may use any element of the\n"
+    "  catalogue. "
+)
+_V3_FLOW_RULE = (
+    "Pages are listed in the order a user\n"
+    "  meets them. An ELEMENT line that ends with goes_to=PAGE opens that page when it is\n"
+    "  clicked. The browser is on exactly one page at a time: after a click that opens a\n"
+    "  page, every later step must use only the elements of that page. Never use an element\n"
+    "  of a page the browser has left, and put a click that opens another page after the\n"
+    "  other actions on the current page. A click without goes_to (a form button) may stay on\n"
+    "  the page or move on; the next page in the listed order is the likely result of a\n"
+    "  login or order button. "
+)
+_FLOW_TEMPLATE = _CATALOGUE_TEMPLATE.replace(_V2_PERMISSION, _V3_FLOW_RULE)
+
 REASK_SUFFIX = (
     "\nYour previous answer was invalid ({reason}). "
     "Reply again with only the JSON object described above."
 )
 
 
-def build_prompt(record: str, catalogue: str | None = None) -> str:
+def build_prompt(record: str, catalogue: str | None = None, flow: bool = False) -> str:
     if catalogue is None:
         return _TEMPLATE.format(open=OPEN, close=CLOSE, record=record)
-    return _CATALOGUE_TEMPLATE.format(
+    template = _FLOW_TEMPLATE if flow else _CATALOGUE_TEMPLATE
+    return template.format(
         open=OPEN,
         close=CLOSE,
         cat_open=BLOCK_OPEN,
@@ -92,5 +115,7 @@ def build_prompt(record: str, catalogue: str | None = None) -> str:
     )
 
 
-def build_reask_prompt(record: str, reason: str, catalogue: str | None = None) -> str:
-    return build_prompt(record, catalogue) + REASK_SUFFIX.format(reason=reason)
+def build_reask_prompt(
+    record: str, reason: str, catalogue: str | None = None, flow: bool = False
+) -> str:
+    return build_prompt(record, catalogue, flow) + REASK_SUFFIX.format(reason=reason)

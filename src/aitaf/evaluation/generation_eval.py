@@ -102,8 +102,13 @@ def run_generation_trial(
     cache_dir: Path | str | None = None,
     repo_root: Path | str = ".",
     keep_db: Path | str | None = None,
+    page_flow: bool = False,
 ) -> GenerationTrial:
-    """Run the pipeline for one configuration and execute its scripts in Chromium."""
+    """Run the pipeline for one configuration and execute its scripts in Chromium.
+
+    ``page_flow`` selects the sg-v3 prompt and the page-order check; without it a run with page
+    context reproduces sg-v2 (``--no-page-flow``), so the earlier results stay comparable.
+    """
     root = Path(repo_root).resolve()
     env = dict(os.environ)
     env["PYTHONPATH"] = str(root / "src") + os.pathsep + env.get("PYTHONPATH", "")
@@ -134,6 +139,8 @@ def run_generation_trial(
             repo.close()
         step = time.perf_counter()
         script_args = ["script", "--db", db, "--out-dir", str(work / "gen"), "--no-review"]
+        if pages and not page_flow:
+            script_args.append("--no-page-flow")
         with ShopServer(open_login=True) as shop:
             out = _run(
                 [*script_args, "--base-url", shop.url, *(["--pages", str(pages)] if pages else [])],

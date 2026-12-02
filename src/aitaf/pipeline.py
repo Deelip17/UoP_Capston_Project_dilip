@@ -51,6 +51,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--labels", help="CSV tc_id,category for classification accuracy")
     parser.add_argument("--framework", choices=["playwright", "selenium"], default="playwright")
     parser.add_argument("--timeout-ms", type=int, default=5000, help="default action timeout")
+    parser.add_argument(
+        "--no-page-flow",
+        action="store_true",
+        help="generate scripts as before the page-flow fix (for a before and after comparison)",
+    )
     parser.add_argument("--headed", action="store_true", help="show the browser while tests run")
     parser.add_argument(
         "--slow-mo-ms", type=int, default=0, help="pause after each browser action, to follow it"
@@ -118,6 +123,8 @@ def run_pipeline(args: argparse.Namespace, stage: Stage) -> int:
         hosts = [item for host in args.allow_host for item in ("--allow-host", host)]
         script = [*db, "--out-dir", str(scripts), "--no-review", "--base-url", url, *hosts]
         script += ["--framework", args.framework, *(["--pages", pages] if pages else [])]
+        if args.no_page_flow:
+            script.append("--no-page-flow")
         execute = ["--scripts", str(scripts), "--base-url", url, *db, *hosts]
         execute += ["--evidence", str(evidence), "--timeout-ms", str(args.timeout_ms)]
         if args.headed:

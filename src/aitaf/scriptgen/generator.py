@@ -24,10 +24,11 @@ from aitaf.core.storage import Repository
 from aitaf.scriptgen import templates
 from aitaf.scriptgen.catalogue import PageCatalogue
 from aitaf.scriptgen.files import safe_write
-from aitaf.scriptgen.plan import PlanSchema, StrategySchema
+from aitaf.scriptgen.plan import PlanSchema, StrategySchema, normalise_plan
 from aitaf.scriptgen.prompts import (
     PROMPT_VERSION,
     PROMPT_VERSION_CATALOGUE,
+    PROMPT_VERSION_FLOW,
     build_prompt,
     build_reask_prompt,
 )
@@ -93,6 +94,7 @@ class ScriptGenerator:
         output_dir: Path,
         metrics: Metrics | None = None,
         catalogue: PageCatalogue | None = None,
+        page_flow: bool | None = None,
     ) -> None:
         host = (urlparse(base_url).hostname or "").lower()
         hosts = frozenset(h.lower() for h in allowed_hosts)
@@ -110,8 +112,13 @@ class ScriptGenerator:
         self._catalogue = catalogue
         self._block: str | None = None
         self._version = PROMPT_VERSION
+        # page flow (sg-v3) is on by default when the snapshots show where links lead;
+        # page_flow=False reproduces the earlier sg-v2 behaviour for the evaluation
+        self._flow = catalogue is not None and (
+            catalogue.has_navigation if page_flow is None else page_flow
+        )
         if catalogue is not None:
-            block = catalogue.render_block()
+            block = catalogue.render_block(flow=self._flow)
             matched = find_injection(block)
             if matched:
                 raise PolicyError(
@@ -120,7 +127,7 @@ class ScriptGenerator:
             if mask(block, keep_synthetic=True).text != block:
                 raise PolicyError("page snapshots contain data that masking would alter (NFR-10)")
             self._block = block
-            self._version = PROMPT_VERSION_CATALOGUE
+            self._version = PROMPT_VERSION_FLOW if self._flow else PROMPT_VERSION_CATALOGUE
 
     def generate(
         self,
@@ -181,24 +188,26 @@ class ScriptGenerator:
 
     def _extract(self, record: str) -> tuple[PlanSchema, str, list[str]]:
         """Plan, model and grounding problems (empty unless a catalogue rejected the plan)."""
-        prompt = build_prompt(record, self._block)
+        prompt = build_prompt(record, self._block, self._flow)
         for attempt in range(2):
             response = self._gateway.complete(
                 LlmRequest(component=COMPONENT, prompt_version=self._version, prompt=prompt)
             )
             try:
-                plan = validate_llm_json(response.text, PlanSchema)
+                plan = validate_llm_json(
+                    response.text, PlanSchema, strip_fences=True, prepare=normalise_plan
+                )
             except LlmValidationError as exc:
                 _log.warning("script plan invalid (attempt %d): %s", attempt + 1, exc)
                 if attempt == 1:
                     raise
-                prompt = build_reask_prompt(record, str(exc), self._block)
+                prompt = build_reask_prompt(record, str(exc), self._block, self._flow)
                 continue
-            problems = self._catalogue.check_plan(plan) if self._catalogue else []
+            problems = self._catalogue.check_plan(plan, self._flow) if self._catalogue else []
             if not problems or attempt == 1:
                 return plan, response.model, problems
             _log.warning("script plan not grounded (attempt 1): %s", "; ".join(problems))
-            prompt = build_reask_prompt(record, "; ".join(problems), self._block)
+            prompt = build_reask_prompt(record, "; ".join(problems), self._block, self._flow)
         raise AssertionError("unreachable")  # pragma: no cover
 
     def _write_all(self, accepted: list[_Accepted], result: ScriptGenerationResult) -> None:

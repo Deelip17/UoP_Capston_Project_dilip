@@ -8,6 +8,12 @@ use, each with the attributes a locator may be built from. The model is told to 
 only these elements; :meth:`PageCatalogue.check_plan` verifies that it did, so a
 guessed selector is rejected instead of saved.
 
+Page flow (Unit 8): a link or a form button also records where it leads (``href`` or the
+enclosing form's ``action`` and ``method``). A link, or a form that sends a GET request, to
+a listed page path *opens that page*; a form that sends a POST request has an unknown
+destination. :meth:`PageCatalogue.check_plan` can follow a plan step by step and reject a
+step that uses an element of a page the browser has already left (defect D-011).
+
 Snapshots are untrusted input: they are parsed with the standard-library parser used
 by the healer (no script runs), size-limited, and the rendered block is masked and
 screened for prompt injection by the generator before it reaches the model.
@@ -59,6 +65,9 @@ class CatalogueElement:
     qa: str
     text: str
     input_type: str = ""
+    href: str = ""
+    form_action: str = ""
+    form_method: str = ""
 
     def strategies(self) -> list[tuple[str, str]]:
         """Locator strategies (kind, value) that resolve this element, most stable first."""
@@ -115,8 +124,40 @@ class PageCatalogue:
     def paths(self) -> list[str]:
         return [self.path_of(page) for page in self.pages]
 
-    def render_block(self) -> str:
-        """The text shown to the model: one PAGE line, then one ELEMENT line per element."""
+    def page_at(self, path: str) -> str | None:
+        """The page served at ``path`` (query and fragment ignored), or None."""
+        clean = path.split("#", 1)[0].split("?", 1)[0].rstrip("/") or "/"
+        for page in self.pages:
+            if self.path_of(page) == clean:
+                return page
+        return None
+
+    def destination(self, element: CatalogueElement) -> str | None:
+        """The page a click on ``element`` opens, or None when it is not known.
+
+        A link opens the page at its ``href``; a button in a form that sends a GET request
+        opens the page at the form's ``action``. A POST form may redirect anywhere, so its
+        destination is unknown.
+        """
+        if element.kind == "link" and element.href:
+            return self.page_at(element.href)
+        if element.form_action and element.form_method.lower() == "get":
+            return self.page_at(element.form_action)
+        return None
+
+    @property
+    def has_navigation(self) -> bool:
+        """True when at least one element is known to open another page."""
+        return any(
+            (target := self.destination(e)) is not None and target != e.page
+            for e in self.elements()
+        )
+
+    def render_block(self, flow: bool = False) -> str:
+        """The text shown to the model: one PAGE line, then one ELEMENT line per element.
+
+        With ``flow`` an element that is known to open a page also says ``goes_to=PAGE``.
+        """
         lines = [f"APP {self.app}"]
         for page, items in self.pages.items():
             lines.append(f"PAGE {page} path={self.path_of(page)}")
@@ -133,11 +174,17 @@ class PageCatalogue:
                         parts.append(f"{key}={value}")
                 if e.text:
                     parts.append(f'text="{e.text}"')
+                target = self.destination(e) if flow else None
+                if target is not None and target != e.page:
+                    parts.append(f"goes_to={target}")
                 lines.append(" ".join(parts))
         return "\n".join(lines)
 
-    def check_plan(self, plan: PlanSchema) -> list[str]:
-        """Reasons the plan is not grounded in the catalogue (empty when it is)."""
+    def check_plan(self, plan: PlanSchema, flow: bool = False) -> list[str]:
+        """Reasons the plan is not grounded in the catalogue (empty when it is).
+
+        With ``flow`` the steps are also followed from page to page (``_check_flow``).
+        """
         problems: list[str] = []
         if plan.page != self.app:
             problems.append(f"page must be {self.app!r}, not {plan.page!r}")
@@ -152,7 +199,50 @@ class PageCatalogue:
         for step in plan.steps:
             if step.action == "open" and step.value not in known:
                 problems.append(f"open {step.value!r} is not a listed page path")
+        if flow and not problems:
+            problems += self._check_flow(plan)
         return problems
+
+    def _check_flow(self, plan: PlanSchema) -> list[str]:
+        """Follow the steps: after a click that opens a page, only that page's elements fit.
+
+        The browser starts on the page it opens. A click on an element with a known
+        destination moves it there; a click with an unknown destination (a POST form)
+        leaves the page unknown until the next element names it. A step on an element of
+        another page than the current one is a problem; only the first is reported.
+        """
+        by_strategy: dict[tuple[str, str], CatalogueElement] = {}
+        for element in self.elements():
+            for strategy in element.strategies():
+                by_strategy.setdefault(strategy, element)
+        by_name = {e.name: e for e in self.elements()}
+        known = {
+            loc.name: by_strategy.get((loc.primary.kind, loc.primary.value))
+            or by_name.get(loc.name)
+            for loc in plan.locators
+        }
+        if plan.steps[0].action != "open":
+            return ["the plan must start with an open step: the browser begins on an empty page"]
+        current: str | None = None
+        cause = ""
+        for number, step in enumerate(plan.steps, start=1):
+            if step.action == "open":
+                current = self.page_at(step.value or "")
+                cause = f"opening {step.value!r}"
+                continue
+            used = known.get(step.target or "")
+            if used is None:
+                continue
+            if current is not None and used.page != current:
+                return [
+                    f"step {number} uses {used.name!r}, which is on page {used.page!r}, "
+                    f"but the browser is on page {current!r} after {cause}"
+                ]
+            current = used.page
+            if step.action == "click":
+                current = self.destination(used)
+                cause = f"clicking {used.name!r}"
+        return []
 
 
 def _in_flow_order(
@@ -174,6 +264,8 @@ class _Parsed:
     text: str = ""
     open: bool = True
     parts: list[str] = field(default_factory=list)
+    form_action: str = ""
+    form_method: str = ""
 
 
 class _Collector(HTMLParser):
@@ -181,12 +273,17 @@ class _Collector(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.items: list[_Parsed] = []
         self._stack: list[_Parsed] = []
+        self._forms: list[tuple[str, str]] = []
         self._skip = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if len(self.items) >= MAX_PARSED:
             raise ValidationError("snapshot has too many elements")
         item = _Parsed(tag, {k: v or "" for k, v in attrs})
+        if tag == "form":
+            self._forms.append((item.attrs.get("action", ""), item.attrs.get("method", "get")))
+        elif self._forms:
+            item.form_action, item.form_method = self._forms[-1]
         self.items.append(item)
         if tag in _SKIP_TEXT:
             self._skip += 1
@@ -194,6 +291,8 @@ class _Collector(HTMLParser):
             self._stack.append(item)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "form" and self._forms:
+            self._forms.pop()
         for index in range(len(self._stack) - 1, -1, -1):
             if self._stack[index].tag == tag:
                 for done in self._stack[index:]:
@@ -257,4 +356,7 @@ def _elements(elements: list[_Parsed], page: str, used: set[str]) -> Iterator[Ca
             qa=qa,
             text=" ".join(el.text.split())[:_TEXT_CAP],
             input_type=el.attrs.get("type", "") if el.tag == "input" else "",
+            href=el.attrs.get("href", "") if el.tag == "a" else "",
+            form_action=el.form_action if el.tag in ("button", "input") else "",
+            form_method=el.form_method if el.tag in ("button", "input") else "",
         )

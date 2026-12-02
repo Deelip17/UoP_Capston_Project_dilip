@@ -30,7 +30,7 @@ def _first_data_value(prompt: str) -> str:
 
 
 _ELEMENT = re.compile(r"^ELEMENT (\S+) tag=(\S+) kind=(\S+)(.*)$")
-_ATTR = re.compile(r'(type|id|class|data-qa)=(\S+)|text="([^"]*)"')
+_ATTR = re.compile(r'(type|id|class|data-qa|goes_to)=(\S+)|text="([^"]*)"')
 _WORDS = re.compile(r"[a-z0-9]+")
 _STOP = frozenset({"the", "a", "an", "to", "of", "and", "in", "on", "is", "for", "with", "that"})
 
@@ -130,10 +130,23 @@ def _catalogue_plan(
         if links:
             act(links[0])
     wanted = [e for e in on(target) if score[e["name"]]] or on(target)[:1]
+    flow = any(e.get("goes_to") for e in elements)  # sg-v3 catalogue: clicks that open a page
+    if flow:
+        # act on the page first and leave it last: after a click that opens another page the
+        # elements of this page are gone (defect D-011)
+        wanted = [e for e in wanted if not e.get("goes_to")] + [
+            e for e in wanted if e.get("goes_to")
+        ][:1]
     for el in wanted:
         act(el)
     following = order.index(target) + 1
-    if steps[-1]["action"] == "click" and following < len(order) and on(order[following]):
+    opened = steps[-1].get("target") if steps[-1]["action"] == "click" else None
+    leaving = next((e for e in elements if e["name"] == opened and e.get("goes_to")), None)
+    if leaving is not None and on(leaving["goes_to"]):
+        el = on(leaving["goes_to"])[0]
+        used.append(el)
+        steps.append({"action": "assert_visible", "target": el["name"]})
+    elif steps[-1]["action"] == "click" and following < len(order) and on(order[following]):
         el = on(order[following])[0]
         used.append(el)
         steps.append({"action": "assert_visible", "target": el["name"]})

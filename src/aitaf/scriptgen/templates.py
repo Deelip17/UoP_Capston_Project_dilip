@@ -249,6 +249,16 @@ def render_conftest(framework: Framework, base_url: str) -> str:
     return template.replace("__BASE_URL__", repr(base_url))
 
 
+_ARGUMENTS: dict[str, tuple[str, ...]] = {
+    "open": ("value",),
+    "click": ("target",),
+    "type": ("target", "value"),
+    "select": ("target", "value"),
+    "assert_text": ("target", "value"),
+    "assert_visible": ("target",),
+}
+
+
 def render_test(
     framework: Framework, case: TestCase, plan: PlanSchema, ident: str, model: str, version: str
 ) -> str:
@@ -264,7 +274,11 @@ def render_test(
         f"    screen = {class_name(plan.page)}({fixture}, base_url)",
     ]
     for step in plan.steps:
-        args = [repr(a) for a in (step.target, step.value) if a is not None]
+        # only the arguments the page object method takes: a model often adds a value to a
+        # click or a target to an open, which made the script fail with a TypeError (D-012)
+        wanted = _ARGUMENTS[step.action]
+        given = {"target": step.target, "value": step.value}
+        args = [repr(given[name]) for name in wanted if given[name] is not None]
         lines.append(f"    screen.{step.action}({', '.join(args)})")
     lines.append("")
     return "\n".join(lines)
