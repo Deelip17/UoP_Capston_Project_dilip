@@ -403,28 +403,34 @@ Then run `python -m aitaf metrics --db reports/demo/steps.db` for time and cost 
 
 **Say:** "Everything the tool decides is stored in this one file, so any number in the report can be traced to rows. The audit table records every AI call, and it says mock here because I used the pretend provider."
 
-## 13. Part 10: closing summary (about 1 minute) [video]
+## 13. Part 10: closing summary (about 40 seconds) [video] (rubric B.3: innovation, optimizations, real-world value)
 
-**Show:** `docs/project-management/TEST_SUMMARY_REPORT.md`.
+**Show:** `docs/project-management/TEST_SUMMARY_REPORT.md`, or stay on the terminal with the last report open.
 
-**Say:** "Technical strengths: a human gate before anything runs; healing proposes and never applies silently, and its intent guard refuses opposite actions; every metric states its basis; the pipeline is repeatable, five identical runs of 54 tests; 1,466 tests pass at four levels; report and dashboard answer in under 3.5 seconds at the 95th percentile. Honest limits: script executability and parallel speed-up are below target; the failure analyzer cannot always tell a wrong-page failure from a changed locator; Selenium scripts were not run in a real browser; I was the only tester; results come from a practice shop and mostly the mock AI. Real use would need a security and data protection review. Future work: order steps by the page flow, better prompts to raise executability, a second application, and a coverage tile on the dashboard."
+**Say, in this order (innovation, optimizations, real-world value; future work only in the last sentence):**
+
+1. **What the demo proved:** "In under two minutes this ran from eight plain-English requirements to 21 tested scripts, an explanation of every failure, a report and a dashboard, with a person approving the test cases and the repair."
+2. **Innovation:** "What is new is that the AI drafts and a person decides. Model output is masked, validated and approved before anything runs. The healer proposes repairs, checks them with an intent guard that refuses opposite actions, and a person approves each one. Scripts may only use elements seen on the real pages, which took locator validity from 0 to 100 percent. And the evaluation keeps tuned and independent results apart."
+3. **Optimizations and design choices:** "Failure analysis uses rules first and a model only when no rule fits: zero model calls here. Two tests with the same broken locator cost one healing request. A cache and a mock provider make runs repeatable and almost free: all live evaluation cost about seven cents. The report builds in under 2.5 seconds and the dashboard in under 3.5 at the 95th percentile."
+4. **Real-world value and stability:** "Every test traces back to its requirement, and every decision is in an audit log, which is what QA audits need. The same run gave identical results five times, and 1,466 tests pass. It is a prototype tested on a practice shop, mostly with the mock AI; a real pilot would need a security and data protection review first, and I did not measure time saved against manual work."
+5. **Last sentence:** "Next I would fix the step ordering, test a second application and add independent testers."
 
 ## 14. Timing
 
 | Part | Teaching tour | Video version |
 |---|---|---|
 | 1 Introduce | 1 min | 30 s |
-| 2 Requirements | 2 min | 45 s |
-| 3 App tour | 2 min | 30 s |
-| 4 Stages | 8 min | 2 min (4.1 analyze, 4.2 generate, 4.3 gate with one approval, 4.5 execute talking over the run) |
+| 2 Requirements | 2 min | 25 s |
+| 3 App tour | 2 min | 25 s |
+| 4 Stages | 8 min | 100 s (4.1 analyze, 4.2 generate, 4.3 gate with one approval, 4.5 execute talking over the run) |
 | 5 One command | 2 min | skip |
-| 6 Reports, graphs, numbers | 5 min | 90 s (report summary, dashboard, one evaluation chart) |
-| 7 Why 6 failed | 3 min | 60 s |
-| 8 Healer step by step | 6 min | 90 s (8.3 first command and the refusal; 8.4 approval) |
-| 9 Database | 3 min | 30 s (counts and the healing table) |
-| 10 Closing | 1 min | 45 s |
+| 6 Reports, graphs, numbers | 5 min | 70 s (report summary, dashboard, one evaluation chart) |
+| 7 Why 6 failed | 3 min | 40 s |
+| 8 Healer step by step | 6 min | 60 s (8.3 first command and the refusal; 8.4 approval) |
+| 9 Database | 3 min | 15 s (counts and the healing table) |
+| 10 Closing | 1 min | 40 s |
 
-The video must be 10 to 15 minutes in total including the slides, so pick the parts that fit your slide time.
+The video version adds up to 6 min 45 s (30 s for part 1 included). With 7 min 15 s of slides the video is about 14 minutes; it must be 10 to 15 minutes in total.
 
 ## 15. If something goes wrong
 
