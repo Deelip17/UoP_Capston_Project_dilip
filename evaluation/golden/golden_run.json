@@ -1,11 +1,11 @@
 {
   "cases_approved": 54,
   "categories": {
-    "locator": 33
+    "locator": 9
   },
-  "failed": 33,
+  "failed": 9,
   "healing_proposed": 1,
-  "passed": 21,
+  "passed": 45,
   "requirements": 20,
   "results": 54,
   "scripts": 54

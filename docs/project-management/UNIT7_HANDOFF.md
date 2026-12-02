@@ -1,5 +1,7 @@
 # Unit 7 handoff for writing the two documents
 
+> **Update of 4 Dec 2026 (Unit 8 work after the Unit 7 tag).** The figures below describe the state on 30 Nov 2026 (`v1.0.0-rc2`). Since then: tests 1,508 (unit 1,451), all passing; defects 12 and limitations 13; response time p95 3.52 s and 4.26 s and speed-up 1.78x in the 1 Dec rerun (29 Nov: 2.48 s, 3.47 s, 2.08x); and **script executability was improved by a page-flow fix**: 83.3% (mock) and 55.2% (live) on the same cases, development set, not independent (the published 38.9% and 33.3% stay as published). The Unit 8 documents use the updated figures in `docs/report-kit/REPORT_ASSEMBLY_KIT.md` section 3. If the Unit 7 documents are already submitted, leave them as they are; they were correct on 30 Nov.
+
 **Purpose:** everything needed to write Unit 7 document 1 (Part A system testing and documentation, Part B maintenance plan) and document 2 (Part C initial project report, Chapters 1 to 6) without inventing anything. Quote only what is in this file, in `PROGRESS_LOG.md`, in the files named beside each fact, or in the evidence folders. Anything under "Do not claim" must not appear as an achievement.
 **State described:** release candidate `1.0.0-rc2` on `develop` (CI and Integration green on the tagged commit; the weekly maintenance workflow has run). **Repository (public):** https://github.com/Deelip17/UoP_Capston_Project_dilip
 *AI-assisted file. The author reviews every statement before it enters a submitted document (ADR-009).*

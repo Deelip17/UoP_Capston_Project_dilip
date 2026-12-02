@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "version": "1.0.0-rc1",
+  "date": "2026-12-01",
+  "version": "1.0.0-rc2",
   "machine": {
     "system": "Windows",
     "cpus": 12,
@@ -9,11 +9,11 @@
   "levels": [
     {
       "name": "unit",
-      "tests": 1409,
-      "passed": 1409,
+      "tests": 1451,
+      "passed": 1451,
       "failed": 0,
       "skipped": 0,
-      "seconds": 219.6,
+      "seconds": 266.9,
       "failures": []
     },
     {
@@ -22,7 +22,7 @@
       "passed": 35,
       "failed": 0,
       "skipped": 0,
-      "seconds": 83.0,
+      "seconds": 102.6,
       "failures": []
     },
     {
@@ -31,7 +31,7 @@
       "passed": 8,
       "failed": 0,
       "skipped": 0,
-      "seconds": 237.3,
+      "seconds": 307.6,
       "failures": []
     },
     {
@@ -40,7 +40,7 @@
       "passed": 14,
       "failed": 0,
       "skipped": 0,
-      "seconds": 439.4,
+      "seconds": 461.6,
       "failures": []
     }
   ],
@@ -48,11 +48,11 @@
     "golden": {
       "cases_approved": 54,
       "categories": {
-        "locator": 33
+        "locator": 9
       },
-      "failed": 33,
+      "failed": 9,
       "healing_proposed": 1,
-      "passed": 21,
+      "passed": 45,
       "requirements": 20,
       "results": 54,
       "scripts": 54
@@ -62,11 +62,11 @@
       "cases_approved": 54,
       "scripts": 54,
       "results": 54,
-      "passed": 21,
-      "failed": 33,
+      "passed": 45,
+      "failed": 9,
       "healing_proposed": 1,
       "categories": {
-        "locator": 33
+        "locator": 9
       }
     },
     "differences": []
@@ -77,30 +77,30 @@
     "notes": [],
     "tests": 54,
     "seconds": [
-      177.4,
-      178.5,
-      176.5,
-      176.0,
-      176.0
+      220.1,
+      211.1,
+      203.4,
+      205.5,
+      212.1
     ]
   },
   "performance": {
     "report": {
       "runs": 10,
-      "median_s": 2.33,
-      "p95_s": 2.48,
-      "max_s": 2.48
+      "median_s": 2.48,
+      "p95_s": 3.52,
+      "max_s": 3.52
     },
     "dashboard": {
       "runs": 10,
-      "median_s": 3.17,
-      "p95_s": 3.47,
-      "max_s": 3.47
+      "median_s": 3.59,
+      "p95_s": 4.26,
+      "max_s": 4.26
     }
   },
   "scaling": {
-    "workers_1": 90.0,
-    "workers_4": 43.2,
-    "speedup": 2.08
+    "workers_1": 101.2,
+    "workers_4": 56.8,
+    "speedup": 1.78
   }
 }

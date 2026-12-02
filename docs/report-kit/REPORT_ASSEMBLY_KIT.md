@@ -29,14 +29,14 @@ Document 1 (Parts A and B, 1,300 to 1,450 words; hard limits 1,000 to 1,500): Pa
 
 | Fact | Value | Source file |
 |---|---|---|
-| Tests at the last full run (30 Nov 2026) | 1,466 across four levels, all passed (unit 1,409; acceptance 35; integration 8; system 14) | `TEST_SUMMARY_REPORT.md` |
+| Tests at the last full run (1 Dec 2026, after the Unit 8 fixes) | 1,508 across four levels, all passed (unit 1,451; acceptance 35; integration 8; system 14). The Unit 7 run of 29 Nov had 1,466 | `TEST_SUMMARY_REPORT.md` |
 | Code coverage | 94% overall, gate 80% | CI, `PROGRESS_LOG.md` |
 | Acceptance (author as the only acceptor) | 34 of 39 requirements met, 5 partly met (FR-12, FR-13, FR-17, FR-32, FR-33), none failed | `ACCEPTANCE_MATRIX.md` |
-| Defects | 10 found and fixed (4 high, 4 medium, 2 low); 12 known limitations (D-010 and L-012 came from Unit 8 demo preparation) | `DEFECT_LOG.md` |
+| Defects | 12 found and fixed (5 high, 5 medium, 2 low); 13 known limitations (D-010 to D-012 and L-012, L-013 came from Unit 8 preparation) | `DEFECT_LOG.md` |
 | Repeatability (NFR-08) | 5 full pipeline runs gave the same outcome for all 54 tests | `TEST_SUMMARY_REPORT.md` |
-| Response time (NFR-01) | p95 2.48 s (report) and 3.47 s (Dashboard) over 10 runs each; limit 5 s | `TEST_SUMMARY_REPORT.md` |
-| Parallel speed-up (NFR-23) | 2.08x with 4 workers; target 2.5x; **not met** | `TEST_SUMMARY_REPORT.md`, L-011 |
-| Script executability (O2) | 38.9% with the mock provider, 33.3% with a live model; target 80%; **not met** | `evaluation/results/RESULTS.md`, L-006 |
+| Response time (NFR-01) | p95 3.52 s (report) and 4.26 s (Dashboard) over 10 runs each on 1 Dec 2026; limit 5 s. The Unit 7 run of 29 Nov gave 2.48 s and 3.47 s: the figures vary with machine load, both are under the limit | `TEST_SUMMARY_REPORT.md` |
+| Parallel speed-up (NFR-23) | 1.78x with 4 workers on 1 Dec 2026 (2.08x on 29 Nov); target 2.5x; **not met** either time | `TEST_SUMMARY_REPORT.md`, L-011 |
+| Script executability (O2) | **Published evaluation:** 38.9% with the mock provider (21 of 54), 33.3% with a live model (8 of 24); target 80%, not met. **After the Unit 8 page-flow fix, on the same cases (development set, not independent):** 83.3% mock (45 of 54), 55.2% live (16 of 29 accepted scripts, from 60 cases; one run). The target is met only by the mock. Cause found: all 33 failing mock scripts failed at two elements (`add_backpack` 24, `remove_backpack` 9), a step order that looks for a button on a page already left (D-011) | `evaluation/results/RESULTS.md`, L-006, L-013 |
 | Healing, classification, generation results | See the tables; first classifier score 66.0% (50 failures) stays the measured result; the later 88.0% is tuned on the same set; hold-out 75.4% (first rules) and 80.7% (revised rules) | `evaluation/results/RESULTS.md`, ADR-043 |
 | Live model cost | about USD 0.07 for all live runs (sum of the per-run costs in the log; approximate) | `PROGRESS_LOG.md` rows U6-1 and U6-8c |
 | Container image | built and run by CI only, not on the author's machine | ADR-044, L-007 |

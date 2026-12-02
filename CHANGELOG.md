@@ -4,6 +4,9 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+- Golden run (`evaluation/golden/golden_run.json`) rewritten from the first pipeline run after the page-flow fix: 54 results, 45 passed, 9 failed (was 21 and 33), because the generated scripts changed (D-011). `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md` and the E16 evidence were regenerated (1,508 tests, all passing).
+
 ### Fixed
 - Defect D-011: generated scripts used elements of a page the browser had already left (the cart link was clicked before the add buttons of the product list), which caused all 33 failures of the 54-case mock run. The page catalogue now records where links and GET forms lead, prompt `sg-v3` tells the model to follow the page the browser is on, `check_plan(flow=True)` rejects a step on a page that was left or a plan that does not start with `open`, and the model is re-asked with the reason. `--no-page-flow` (on `aitaf script` and `aitaf run`) reproduces the earlier behaviour.
 - Defect D-012: most live-model plans were rejected for their form, not their content. `normalise_plan` repairs locators written as strings, `data-qa` as a strategy kind, hyphenated names and blank targets before the strict checks; schema errors now name the failing fields; a Markdown code fence is accepted for script plans; the script template writes only the arguments each action takes.
