@@ -69,9 +69,11 @@ python -m playwright install chromium
 
 ## 4. Part 1: introduce the tool (about 1 minute) [video]
 
-**Show:** the repository folder in the editor (file tree); optionally `docs/architecture/diagrams/data_flow_overview.png`.
+**Show:** the repository folder in the editor (file tree); optionally `docs/architecture/diagrams/data_flow_overview.png`. Then in Terminal A run `python scripts/demo_preflight.py` and leave its output on screen while you read the setup list below.
 
 **Say:** "This is AITAF, an AI-powered test automation framework. Testing a web application by hand means people read requirements, write test cases, write automation scripts, run them, and then spend hours working out why tests failed. AITAF does this as one pipeline of eight components: it reads requirements, writes test cases, writes scripts, runs them in a browser, repairs broken locators with a person's approval, explains failures, and produces a report and a dashboard. Everything is stored in one SQLite database. In this demo I use a practice web shop on this computer and a built-in pretend AI, so every run is repeatable, free and offline. Results from a real AI model are in my evaluation slides."
+
+**Setup and tools (say this as the preflight output appears; rubric B.1):** "The environment is a Windows 11 laptop. The tool is a Python 3.12 command-line program installed in a virtual environment from this repository. It drives Chromium through Playwright, runs the generated tests with PyTest, and keeps all data in a local SQLite file. The AI is a deterministic mock provider, so nothing leaves this computer and nothing costs money; a real OpenAI model can be switched on with one setting. The application under test is a small practice web shop that I start locally. The checks you see are: Python version, the installed package and its version, the provider set to mock, the demo input files, and that Chromium starts. All of them say OK, so the machine is ready."
 
 ## 5. Part 2: where the requirements are written (about 2 minutes) [video, short]
 

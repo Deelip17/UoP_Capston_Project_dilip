@@ -17,10 +17,10 @@
 |---|---|---|
 | A.1 Introduction and problem statement | 5 | Slides 2, 3 |
 | A.2 Objectives and scope | 5 | Slide 4 |
-| A.3 System architecture and components | 10 | Slides 5, 6, 7 |
-| A.4 Results and findings (visuals, code snippets, graphs, tables) | 5 | Slides 8, 9, 10, 11, 12 |
+| A.3 System architecture and components | 10 | Slide 5 (architecture diagram), slide 6 (component diagram), slide 7 (healing ladder, stack) |
+| A.4 Results and findings (visuals, code snippets, graphs, tables) | 5 | Slide 8 (code snippet and its output), 9 and 10 (graphs), 11 and 12 (tables) |
 | A.5 Conclusion and future work | 10 | Slides 13, 14 |
-| B.1 Setup explanation | 5 | Demo part 1 (runbook parts 1 to 3) |
+| B.1 Setup explanation (environment and tools) | 5 | Demo part 1: the tools list and the preflight output (runbook part 1), then the requirements and the app tour (parts 2 and 3) |
 | B.2 Code demo of key features | 15 | Demo parts 4 to 9 |
 | B.3 Closing summary and highlights | 5 | Demo part 10 |
 | Presentation delivery | 10 | Section 6 below |
@@ -51,8 +51,8 @@ Style: one idea per slide, at most five short bullets, 24 pt or larger, the same
 **Say:** "AITAF turns written requirements into automated browser tests, runs them, repairs broken locators with a person's approval, explains failures and builds a report. I will show the design, the evidence including what did not work, and then run it live."
 
 ### Slide 3: Problem and context (about 35 s) [A.1]
-**On slide:** Manual test writing is slow. Scripts break when pages change (locator drift). Triage of failures takes hours. AI can help, but its output must be controlled. Who is affected: QA engineers, test leads, developers, delivery managers.
-**Say:** "In enterprise software, QA teams read requirements, write test cases, write scripts, run them, and then spend time finding out why tests failed, often only because a button was renamed. Language models can help with every step, but their output can be wrong, so the question of my project is: can AI speed this up while a person stays in control and every claim is measured?"
+**On slide:** Purpose: show that AI can speed up test automation while a person stays in control and every claim is measured. Problem: manual test writing is slow. Scripts break when pages change (locator drift). Triage of failures takes hours. AI can help, but its output must be controlled. Who is affected: QA engineers, test leads, developers, delivery managers.
+**Say:** "The purpose of my project is to find out whether AI can speed up test automation while a person stays in control and every claim is measured. In enterprise software, QA teams read requirements, write test cases, write scripts, run them, and then spend time finding out why tests failed, often only because a button was renamed. Language models can help with every step, but their output can be wrong, so the question of my project is: can AI speed this up while a person stays in control and every claim is measured?"
 
 ### Slide 4: Objectives and scope (about 35 s) [A.2]
 **On slide:** table of objectives and targets. O1 requirement coverage at least 90%. O2 script executability at least 80%. O3 healing at least 70% success, at most 5% false heals. O4 classification at least 75% on 40 or more labelled failures. O5 non-LLM latency under 5 s. O6 coverage at least 80% and CI green. In scope: web UI tests on a practice shop, Playwright, mock and one small live model. Out of scope: client systems and data, production use, Selenium in a real browser.
@@ -62,17 +62,17 @@ Style: one idea per slide, at most five short bullets, 24 pt or larger, the same
 **Visual:** `docs/architecture/diagrams/data_flow_overview.png` (large; nothing else on the slide except a one-line title and a caption).
 **Say:** "This is the architecture. Requirement text enters the Requirement Analyzer. Before anything reaches the model it passes the masking and validation layer and the single LLM gateway, which can also fall back to a built-in mock. The Test Case Generator and Script Generator write tests, with an approval gate between them. The Execution Engine runs them in a browser and works with the Self-Healing Engine. The Failure Analyzer, the Reporting Engine and the Dashboard follow. Everything is stored in one SQLite database with an audit log. The dashed boxes are trust boundaries: the external AI service, and public demo applications only."
 
-### Slide 6: Components (about 35 s) [A.3]
-**On slide:** one line per component. Requirement Analyzer: structures and rates requirements. Test Case Generator: normal, invalid and boundary cases. Script Generator: Playwright scripts from approved cases and known page elements. Execution Engine: runs in Chromium with limits and an allow-list. Self-Healing Engine: proposes new locators with confidence. Failure Analyzer: category, cause, cluster. Reporting Engine: HTML, Markdown, JSON, CSV. Dashboard: trends across runs.
-**Say:** "Each component has one job. Two design choices matter: generated tests need a person's approval before they run, and the healer only proposes repairs; a person approves them."
+### Slide 6: Component diagram (about 35 s) [A.3]
+**Visual:** `docs/architecture/diagrams/component_layers.png` (large; one-line title and caption only). It shows the four layers (interface, orchestration, the eight components with their packages, the shared core) and the dependency rule.
+**Say:** "This is the component view. The command line and the pipeline orchestrator sit on top. The eight components each do one job: analyse requirements, write test cases, write scripts, run them, heal locators, explain failures, report and show a dashboard. They depend only on the shared core: the models, the masking layer, the LLM gateway, the SQLite store and a small interface that lets the execution engine and the healer talk without importing each other. An automated check enforces that rule on every push."
 
-### Slide 7: Technologies and methods (about 20 s) [A.3]
-**On slide:** Python 3.12, Playwright and PyTest; OpenAI API (gpt-4o-mini) plus a deterministic mock provider; SQLite; Pandas and Matplotlib; GitHub Actions CI, Docker (built in CI). Methods: versioned prompts, schema-validated model output, DOM-similarity healing with an intent guard, rules-first failure classification, seeded mutation evaluation.
-**Say:** "The stack is Python, Playwright, PyTest, SQLite and the OpenAI API, with a mock provider so tests are repeatable and free. The methods that matter are validated model output, a healing ladder with an intent guard, and an evaluation built on deliberately broken pages."
+### Slide 7: Technologies and methods, and the healing ladder (about 20 s) [A.3]
+**Visual:** `docs/architecture/diagrams/healing_ladder.png` (large). One caption line under it with the stack: Python 3.12, Playwright and PyTest, OpenAI API (gpt-4o-mini) plus a deterministic mock provider, SQLite, Pandas and Matplotlib, GitHub Actions CI, Docker (built in CI).
+**Say:** "The stack is Python, Playwright, PyTest, SQLite and the OpenAI API, with a mock provider so tests are repeatable and free. The key method is the healing ladder: check it is a locator failure, try stored fallbacks, compare the page with the original element, optionally ask a model, then validate every candidate, including an intent guard that refuses the opposite action. The result is only a proposal; a person approves it."
 
-### Slide 8: What it looks like (about 25 s) [A.4]
-**Visuals (three small images):** `evidence/unit06/screenshots/E11_report_top.png`, `E11b_dashboard_top.png`, `E12_approve_heal.png`.
-**Say:** "These are the outputs: the run report, the dashboard and the approval of a proposed repair. I will show them live in the demo."
+### Slide 8: Code and output (about 25 s) [A.4]
+**Visuals (three images, left to right):** a key code snippet, the output it produces, and the report: `evidence/unit06/screenshots/E12_engine_heal.png` (engine asks the healer on a locator failure), `E10b_run_stages.png` (console output of the stages), `E11_report_top.png` (run report). Caption each with its source.
+**Say:** "Here is a key piece of code, the point where the execution engine hands a failed locator to the healer, the console output of a run, and the report it produces. The dashboard and the approval step I will show live."
 
 ### Slide 9: Results: healing (about 30 s) [A.4]
 **Visual:** `evaluation/results/charts/healing_by_kind.png`.
@@ -147,11 +147,11 @@ Written for: Cowork, building the Unit 8 final presentation deck for the MSIT Ca
 
 Read first: docs/project-management/UNIT8_PRESENTATION_PLAN.md (sections 1 to 4: requirements, rubric map, the 15 slides with on-slide text, visuals and speaker scripts); docs/report-kit/REPORT_ASSEMBLY_KIT.md section 3 (facts sheet) and docs/report-kit/GLOSSARY.md (terms); docs/project-management/UNIT8_PRESENTATION_PLAN.md section 4 slide 15 plus reference-library/MASTER_REFERENCES.md (references); 01_UNIT_INSTRUCTIONS/Unit08_Final_Capstone_Project.md (the presentation assignment and rubric; note this file holds the presentation, and Unit08_Final_Presentation.md holds the report).
 
-Task: create a PowerPoint deck of exactly 15 slides as specified (title; overview; problem; objectives and scope; architecture; components; technologies and methods; what it looks like; healing results; classification and generation results; objectives against results; testing evidence; findings and limits; conclusion and future work; references). 16:9, one consistent clean design, large text (24 pt or more), at most five short bullets per slide, one idea per slide.
+Task: create a PowerPoint deck of exactly 15 slides as specified (title; overview; problem; objectives and scope; architecture; component diagram; technologies, methods and healing ladder; code and output; healing results; classification and generation results; objectives against results; testing evidence; findings and limits; conclusion and future work; references). 16:9, one consistent clean design, large text (24 pt or more), at most five short bullets per slide, one idea per slide.
 
 Rules:
 - Use the exact figures in the plan and the facts sheet; do not add, round or invent numbers. Label mock and live results. Say "not met" for executability and for parallel speed-up.
-- Use these images from the repository folder, with a short caption naming the source file: docs/architecture/diagrams/data_flow_overview.png (slide 5, large and uncluttered); evaluation/results/charts/healing_by_kind.png, classification.png, generation.png (slides 9 and 10); evidence/unit06/screenshots/E11_report_top.png, E11b_dashboard_top.png, E12_approve_heal.png (slide 8); evidence/unit07/screenshots/E16_01_test_summary_report.png (slide 12). If an image is missing use a visible placeholder.
+- Use these images from the repository folder, with a short caption naming the source file: docs/architecture/diagrams/data_flow_overview.png (slide 5, large and uncluttered); evaluation/results/charts/healing_by_kind.png, classification.png, generation.png (slides 9 and 10); docs/architecture/diagrams/component_layers.png (slide 6, large); docs/architecture/diagrams/healing_ladder.png (slide 7, large); evidence/unit06/screenshots/E12_engine_heal.png, E10b_run_stages.png and E11_report_top.png (slide 8: code, output, report); evidence/unit07/screenshots/E16_01_test_summary_report.png (slide 12). If an image is missing use a visible placeholder.
 - Put the speaker script of each slide into its speaker notes, exactly as written in the plan.
 - Slide 15: only references that have a Verified record in the register and that are used; APA 7 with clickable links; use "[REFERENCE TO CONFIRM]" if a record is missing; never invent a reference.
 - Title slide: use "[Your full name]" and "[Month year]" as placeholders.
