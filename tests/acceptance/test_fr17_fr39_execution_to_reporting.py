@@ -260,6 +260,7 @@ def test_at_fr20_settings_are_honoured_and_retries_are_recorded(
         "def test_probe(request):\n"
         "    assert request.config.getoption('aitaf_timeout_ms') == 1234\n"
         "    assert request.config.getoption('aitaf_headed') is True\n"
+        "    assert request.config.getoption('aitaf_slow_mo_ms') == 250\n"
     )
     cases = {f"test_case_{i}": f"def test_case_{i}(page):\n    assert True\n" for i in range(4)}
     root = project(tmp_path, {"test_flaky": flaky, "test_probe": probe, **cases}, "<html></html>")
@@ -275,6 +276,7 @@ def test_at_fr20_settings_are_honoured_and_retries_are_recorded(
         retries=2,
         workers=2,
         headless=False,
+        slow_mo_ms=250,
         **base,
     )
     summary = ExecutionEngine(repo).execute(config)

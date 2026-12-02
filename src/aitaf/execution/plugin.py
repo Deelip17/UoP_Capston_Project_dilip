@@ -31,6 +31,9 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption("--aitaf-evidence", default="", help="directory for screenshots and DOM files")
     group.addoption("--aitaf-attempt", type=int, default=1, help="attempt number of this run")
     group.addoption("--aitaf-headed", action="store_true", default=False, help="show the browser")
+    group.addoption(
+        "--aitaf-slow-mo-ms", type=int, default=0, help="pause after every browser action (demo)"
+    )
     group.addoption("--aitaf-timeout-ms", type=int, default=10_000, help="default action timeout")
     group.addoption("--aitaf-allowed-hosts", default="", help="comma-separated browser allow-list")
     group.addoption(

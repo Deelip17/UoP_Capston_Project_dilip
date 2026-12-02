@@ -149,10 +149,11 @@ def _host(url):
 def page(request):
     config = request.config
     headed = config.getoption("--aitaf-headed", default=False)
+    slow_mo = config.getoption("--aitaf-slow-mo-ms", default=0)
     timeout = config.getoption("--aitaf-timeout-ms", default=10000)
     hosts = [h for h in config.getoption("--aitaf-allowed-hosts", default="").split(",") if h]
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=not headed)
+        browser = playwright.chromium.launch(headless=not headed, slow_mo=slow_mo)
         page = browser.new_page()
         page.set_default_timeout(timeout)
         if hosts:

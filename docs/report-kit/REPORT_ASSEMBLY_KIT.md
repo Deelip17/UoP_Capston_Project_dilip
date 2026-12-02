@@ -32,7 +32,7 @@ Document 1 (Parts A and B, 1,300 to 1,450 words; hard limits 1,000 to 1,500): Pa
 | Tests at the last full run (30 Nov 2026) | 1,466 across four levels, all passed (unit 1,409; acceptance 35; integration 8; system 14) | `TEST_SUMMARY_REPORT.md` |
 | Code coverage | 94% overall, gate 80% | CI, `PROGRESS_LOG.md` |
 | Acceptance (author as the only acceptor) | 34 of 39 requirements met, 5 partly met (FR-12, FR-13, FR-17, FR-32, FR-33), none failed | `ACCEPTANCE_MATRIX.md` |
-| Defects | 9 found and fixed (4 high, 3 medium, 2 low); 11 known limitations | `DEFECT_LOG.md` |
+| Defects | 10 found and fixed (4 high, 4 medium, 2 low); 12 known limitations (D-010 and L-012 came from Unit 8 demo preparation) | `DEFECT_LOG.md` |
 | Repeatability (NFR-08) | 5 full pipeline runs gave the same outcome for all 54 tests | `TEST_SUMMARY_REPORT.md` |
 | Response time (NFR-01) | p95 2.48 s (report) and 3.47 s (Dashboard) over 10 runs each; limit 5 s | `TEST_SUMMARY_REPORT.md` |
 | Parallel speed-up (NFR-23) | 2.08x with 4 workers; target 2.5x; **not met** | `TEST_SUMMARY_REPORT.md`, L-011 |

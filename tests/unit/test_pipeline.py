@@ -136,3 +136,19 @@ def test_a_given_base_url_is_used_as_it_is(tmp_path: Path) -> None:
     execute = stages.calls[3]
     assert execute[execute.index("--base-url") + 1] == "http://shop.test"
     assert "--allow-host" in execute and "--pages" not in stages.calls[2]
+
+
+@pytest.mark.blackbox
+def test_headed_and_slow_motion_reach_the_execute_stage_only_when_asked(tmp_path: Path) -> None:
+    """A presenter can watch the browser: --headed with --slow-mo-ms is passed to execute."""
+    args = parse(tmp_path, "--demo-shop", "--approve-all", "--headed", "--slow-mo-ms", "400")
+    seed(args.db)
+    stages = FakeStages()
+    assert run_pipeline(args, stages) == 0
+    execute = next(call for call in stages.calls if call[0] == "execute")
+    assert "--headed" in execute and execute[execute.index("--slow-mo-ms") + 1] == "400"
+    quiet = parse(tmp_path / "quiet", "--demo-shop", "--approve-all")
+    seed(quiet.db)
+    plain = FakeStages()
+    run_pipeline(quiet, plain)
+    assert "--headed" not in next(call for call in plain.calls if call[0] == "execute")

@@ -455,6 +455,8 @@ class ExecutionEngine:
         ]
         if not config.headless:
             command.append("--aitaf-headed")
+        if config.slow_mo_ms:
+            command += ["--aitaf-slow-mo-ms", str(config.slow_mo_ms)]
         if config.checkpoints:
             command.append("--aitaf-checkpoints")
         if config.workers > 1:

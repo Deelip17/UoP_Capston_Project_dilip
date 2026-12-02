@@ -51,6 +51,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--labels", help="CSV tc_id,category for classification accuracy")
     parser.add_argument("--framework", choices=["playwright", "selenium"], default="playwright")
     parser.add_argument("--timeout-ms", type=int, default=5000, help="default action timeout")
+    parser.add_argument("--headed", action="store_true", help="show the browser while tests run")
+    parser.add_argument(
+        "--slow-mo-ms", type=int, default=0, help="pause after each browser action, to follow it"
+    )
     parser.add_argument("--no-dashboard", action="store_true", help="skip the dashboard")
 
 
@@ -116,6 +120,8 @@ def run_pipeline(args: argparse.Namespace, stage: Stage) -> int:
         script += ["--framework", args.framework, *(["--pages", pages] if pages else [])]
         execute = ["--scripts", str(scripts), "--base-url", url, *db, *hosts]
         execute += ["--evidence", str(evidence), "--timeout-ms", str(args.timeout_ms)]
+        if args.headed:
+            execute += ["--headed", "--slow-mo-ms", str(args.slow_mo_ms)]
         if args.heal:
             execute += ["--heal", *(["--baseline", pages] if pages else [])]
         second: list[tuple[str, list[str], tuple[int, ...]]] = [

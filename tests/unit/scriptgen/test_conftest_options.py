@@ -13,7 +13,12 @@ from aitaf.scriptgen import templates
 from aitaf.scriptgen.validator import validate_script
 
 OPTIONS = {
-    "playwright": ("--aitaf-headed", "--aitaf-timeout-ms", "--aitaf-allowed-hosts"),
+    "playwright": (
+        "--aitaf-headed",
+        "--aitaf-slow-mo-ms",
+        "--aitaf-timeout-ms",
+        "--aitaf-allowed-hosts",
+    ),
     # Selenium cannot intercept requests, so only the base-URL check protects it (README).
     "selenium": ("--aitaf-headed", "--aitaf-timeout-ms"),
 }

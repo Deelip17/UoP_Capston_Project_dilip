@@ -32,6 +32,7 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | L-009 | The FR-32 acceptance test makes the PDF with a stub renderer; the real PDF through Chromium is exercised only by `tests/integration/test_report_pdf.py` | Keeps the fast acceptance group browser-free | Kept |
 | L-010 | The FR-20 acceptance test proves that timeout and headed settings reach the tests through the plugin options, using a fake browser fixture; real-browser behaviour of these settings is exercised by the system and integration tests only | Keeps the fast acceptance group browser-free | Kept |
 | L-011 | NFR-23 is not met: 4 workers gave a 2.08x speed-up (90.0 s to 43.2 s on the 54-script demo suite, 12 logical CPUs), target 2.5x | Measured by `scripts/run_test_levels.py --scaling`, one sample on a shared machine. Likely start-up cost per worker (browser launch, plugin set-up) on a short suite; not yet investigated | A longer suite or a lighter start-up; repeat on a 4-core reference machine |
+| L-012 | The Failure Analyzer calls a missing element a locator failure even when the script is on the wrong page. In the demo, 6 add and remove cart tests fail because the generated script opens the cart before adding a product (the add buttons are on the product page), not because a locator changed; the report suggests reviewing a locator | The rules classify from the error text and do not compare the page the script reached with the page the step needs. The Self-Healing Engine behaved correctly: it found no candidate | Future work: compare the page URL or title with the step's expected page, and order generated steps by the application's page flow |
 
 ## Summary (30 Nov 2026, after U7-4)
 
@@ -40,7 +41,7 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | Defects logged | 10 (D-001 to D-010) |
 | By severity | 4 high (D-001, D-002, D-006, D-009), 4 medium (D-003, D-005, D-007, D-010), 2 low (D-004, D-008) |
 | Open defects | 0 |
-| Known limitations | 11 (L-001 to L-011) |
+| Known limitations | 12 (L-001 to L-012) |
 
 ## Where each defect was found
 
@@ -52,7 +53,7 @@ Every entry comes from a real finding and names the commit or the stated limitat
 | System tests (U7-2) | D-009 | none |
 | Acceptance tests (U7-3) | none | L-008, L-009, L-010 |
 | Test-level runner (U7-4) | none | L-011 (NFR-23 not met) |
-| Demo preparation (U8-1) | D-010 | none |
+| Demo preparation (U8-1) | D-010 | L-012 (found while explaining the demo failures) |
 
 Reading the table honestly: the acceptance and runner levels found limits, not new defects, and only one defect came from the system tests. The fixes came mainly from reviewing the output as a user; that is also a reason the five partly-met requirements in `ACCEPTANCE_MATRIX.md` matter more than the defect count.
 

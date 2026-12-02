@@ -149,3 +149,13 @@ def test_relative_folders_are_made_absolute_so_pytest_can_find_its_files(
     )
     assert config.scripts_dir == (tmp_path / "scripts").resolve()
     assert config.evidence_dir == (tmp_path / "reports" / "runs" / "r1").resolve()
+
+
+@pytest.mark.whitebox
+def test_slow_motion_is_off_by_default_and_bounded(tmp_path: Path) -> None:
+    base = {"scripts_dir": tmp_path, "evidence_dir": tmp_path, "base_url": "http://x"}
+    hosts = ("x",)
+    assert RunConfig(**base, allowed_hosts=hosts).slow_mo_ms == 0  # type: ignore[arg-type]
+    assert RunConfig(**base, allowed_hosts=hosts, slow_mo_ms=500).slow_mo_ms == 500  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        RunConfig(**base, allowed_hosts=hosts, slow_mo_ms=6000)  # type: ignore[arg-type]

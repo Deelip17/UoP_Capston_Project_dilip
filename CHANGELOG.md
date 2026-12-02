@@ -5,6 +5,7 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- `--slow-mo-ms` for `aitaf execute` and `aitaf run` (with `--headed`, pauses after every browser action so the run can be followed on screen); `scripts/demo_db_summary.py --table NAME [--fields ...] [--limit N]` shows the rows of a table, expanding stored records; the demo runbook now covers every stage on its own, the healer step by step, the database and the meaning of the evaluation percentages.
 - Demo hardening (U8-1): `data/requirements/demo_requirements.md`, `scripts/demo_preflight.py` (machine check before recording), `scripts/demo_reset.ps1`, `scripts/demo_db_summary.py`, and `docs/user-guide/DEMO_RUNBOOK.md` with scene-by-scene commands and narration; the README quick start now runs the whole pipeline.
 
 ### Fixed
