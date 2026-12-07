@@ -1,4 +1,4 @@
-# Demo Shop requirements (synthetic, for the Unit 8 demonstration)
+# Demo Shop requirements 
 
 ## Accounts
 - The system shall allow a registered customer to log in with an email address and a password.

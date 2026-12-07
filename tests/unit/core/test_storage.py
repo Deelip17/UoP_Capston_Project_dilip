@@ -512,3 +512,13 @@ def test_latest_run_with_metrics(repo: Repository) -> None:
     assert repo.latest_run_with_metrics() == "run-1"
     repo.add_metric("run-2", make_metric(run_id="run-2"))
     assert repo.latest_run_with_metrics() == "run-2"
+
+
+@pytest.mark.blackbox
+def test_sqlite_repository_creates_missing_parent_folders(tmp_path: Path) -> None:
+    """FR-19: a database path inside a folder that does not exist yet is created."""
+    from aitaf.core.storage.sqlite import SqliteRepository
+
+    db = tmp_path / "reports" / "unit4" / "demo.db"
+    SqliteRepository(db)
+    assert db.exists()
