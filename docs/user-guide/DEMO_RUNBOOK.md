@@ -450,7 +450,7 @@ Then run `python -m aitaf metrics --db reports/demo/steps.db` for time and cost 
 | 9 Database | 3 min | 15 s (counts and the healing table) |
 | 10 Closing | 1 min | 45 s (the short version, step D9 of the video script) |
 
-The video version adds up to 5 min 45 s. With 8 min 30 s of slides the video is 14 min 15 s; it must be 10 to 15 minutes in total.
+The video demo is 8 min 5 s (steps D1 to D13 in `docs/project-management/UNIT8_VIDEO_SCRIPT.md`, with the code to highlight at each step). With 6 min of slides the video is 14 min 5 s; it must be 10 to 15 minutes in total.
 
 ## 15. If something goes wrong
 
