@@ -1,0 +1,25 @@
+:root { --ink: #1b1f24; --muted: #444c56; --bg: #ffffff; --line: #c9d1d9; --accent: #0b4f9c; --band: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.05rem/1.6 system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; }
+.skip:focus { left: 0; z-index: 10; }
+header, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .75rem; }
+h2 { font-size: 1.45rem; margin: 2.25rem 0 .75rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+.lead { font-size: 1.15rem; }
+.meta { color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible, .skip:focus { outline: 3px solid #f2a900; outline-offset: 2px; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1rem 0 0; }
+figure { margin: 1.25rem 0; background: var(--band); border: 1px solid var(--line); border-radius: 6px; padding: .75rem; }
+figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+figcaption { color: var(--muted); font-size: .92rem; margin-top: .5rem; }
+table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: .4rem; }
+th, td { border: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+thead th { background: var(--band); }
+code { font-size: .9em; word-break: break-word; }
+footer { color: var(--muted); font-size: .92rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); margin-top: 2.5rem; }
+@media (max-width: 40rem) { body { font-size: 1rem; } h1 { font-size: 1.5rem; } table, thead, tbody, tr, th, td { display: block; } thead { position: absolute; left: -999px; } tr { margin-bottom: .75rem; border: 1px solid var(--line); } td, th { border: 0; border-bottom: 1px solid var(--line); } }
