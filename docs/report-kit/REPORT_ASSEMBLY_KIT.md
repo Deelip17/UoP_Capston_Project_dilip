@@ -2,6 +2,8 @@
 
 *Written 30 Nov 2026 for the person assembling Part C and Document 1 (the author, or a document assistant working from the repository). Everything here points to a file in the repository or in the author's private workspace; nothing is new evidence. AI-assisted; the author reviews it before use (ADR-009).*
 
+> **Unit 8:** the final report is 13,000 to 15,000 words; its chapter plan, word budget, stale-value table and prompt are in `docs/project-management/UNIT8_REPORT_PLAN.md`. Section 3 below stays the single facts sheet for the report, the slides and the video.
+
 ## 1. How to use this kit
 
 1. Take the numbers only from section 3 (facts sheet). If a number is not there, find it in the file named beside it; never from memory.
