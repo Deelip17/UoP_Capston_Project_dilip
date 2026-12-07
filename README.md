@@ -2,7 +2,7 @@
 
 MSIT Capstone Project, University of the People. A working **prototype** of an AI-assisted quality-assurance pipeline, evaluated on public demonstration web applications only.
 
-> **Status:** Unit 3 baseline: architecture, requirements and Git strategy are documented; implementation starts in Units 4–5. No source code has been written yet.
+> **Status:** Unit 5 core implemented and released as [v0.5.0](https://github.com/Deelip17/UoP_Capston_Project_dilip/releases/tag/v0.5.0). Four of the eight modules work (Requirement Analyzer, Test Case Generator, Script Generator, a Self-Healing core) with masking, an LLM Gateway, SQLite persistence and metrics. **Until v0.5.0 all LLM output came from a deterministic mock provider; since Unit 6 slice 1 an OpenAI provider (retry, cache, mock fallback) exists on `develop` and was smoke-tested on two requirements.** The Execution Engine, Failure Analyzer, Reporting Engine and Dashboard are not built yet (Units 6 and 7). What is and is not shown: [docs/project-management/UNIT5_HANDOFF.md](docs/project-management/UNIT5_HANDOFF.md).
 
 ## What the framework will do
 
@@ -14,10 +14,10 @@ Technology: Python 3.12, Playwright, Selenium, PyTest, OpenAI API, SQLite, Panda
 
 | Folder | Contents |
 |---|---|
-| `src/aitaf/` | Source code: one package per module plus a shared `core` (placeholder until Unit 5) |
+| `src/aitaf/` | Source code: `analyzer`, `generator`, `scriptgen`, `healing`, `execution`, `diagnosis`, `reporting`, the `sampleapp` system under test, a shared `core` and CI tooling in `quality`; each package has a README |
 | `tests/` | Unit, integration and end-to-end tests |
 | `prompts/` | Versioned LLM prompt templates |
-| `sample-apps/` | Local demonstration application used as the system under test |
+| `sample-apps/` | Pointer to the demonstration application used as the system under test (code in `src/aitaf/sampleapp/`) |
 | `evaluation/` | Evaluation scripts, mutation catalogue, labelled data (Unit 6) |
 | `docs/architecture/` | **Design files:** architecture, component, data-flow, sequence, security and CI/CD design, with diagrams |
 | `docs/requirements/` | Functional and non-functional requirements |
@@ -25,7 +25,21 @@ Technology: Python 3.12, Playwright, Selenium, PyTest, OpenAI API, SQLite, Panda
 | `docs/adr/` | Architecture decision records |
 | `evidence/` | Screenshots and logs with an evidence register |
 | `scripts/` | Developer helper scripts |
-| `.github/` | Pull-request template (workflows added in Unit 4) |
+| `.github/` | Pull-request template and the workflows `ci.yml` (checks on every push) and `release.yml` (GitHub Release on a `v*` tag) |
+
+## Try it (mock provider, no API key needed)
+
+```
+python -m venv .venv
+.venv\Scripts\activate            # Windows; on Linux or macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt -r requirements-report.txt
+pip install -e . --no-deps
+python -m playwright install chromium
+python scripts/demo_preflight.py
+python -m aitaf run --input data/requirements/demo_requirements.md --db reports/demo/full.db --out-dir reports/demo/full_out --demo-shop --approve-all --heal --mutation M-password-id --mutation M-password-class --mutation M-password-xpath
+```
+
+The last command runs the whole pipeline (about 90 seconds) on a local demo shop: requirements in, test cases, Playwright scripts, execution with healing, failure analysis, an HTML and Markdown report and a Dashboard under `reports/demo/full_out`. Without `--approve-all` it stops at the human gate. Approve a proposed locator repair with `python -m aitaf approve-heal --db reports/demo/full.db`. The step-by-step demonstration is in [docs/user-guide/DEMO_RUNBOOK.md](docs/user-guide/DEMO_RUNBOOK.md); setup details, including an optional API key, are in [docs/user-guide/SETUP.md](docs/user-guide/SETUP.md); the tests are described in [tests/README.md](tests/README.md).
 
 ## Branching
 
