@@ -34,4 +34,4 @@ def test_every_named_document_exists_somewhere_under_docs_or_the_root() -> None:
 def test_the_kit_has_a_facts_sheet_and_a_chapter_budget() -> None:
     text = KIT.read_text(encoding="utf-8")
     assert "## 2. Chapter map and word budget" in text
-    assert "## 3. Facts sheet" in text and "1,508" in text
+    assert "## 3. Facts sheet" in text and "1,509" in text
