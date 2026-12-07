@@ -6,7 +6,7 @@ Start any new session, tool or login by reading this file. It is self-contained 
 
 - Project: AITAF, an AI-powered test automation framework (MSIT Capstone). Branch `develop`. Release candidate `v1.0.0-rc2` (30 Nov 2026) is the Unit 7 tag; Unit 8 work is on `develop` after it (final tag `v1.0.0` is planned after the merge to `main`).
 - Units 1 to 7 are built and documented. Unit 8 (40% of the total marks) has three deliverables: the final report (13,000 to 15,000 words), the presentation (15 slides in total, PDF) with a 10 to 15 minute video that includes a live demo, and the discussion post (850 to 1,000 words) with a published portfolio link.
-- Software state: all 1,508 tests pass (unit 1,451; acceptance 35; integration 8; system 14); coverage 94%; 12 defects found and fixed, 13 limitations stated (`DEFECT_LOG.md`).
+- Software state: all 1,509 tests pass (unit 1,452; acceptance 35; integration 8; system 14); coverage 94%; 12 defects found and fixed, 13 limitations stated (`DEFECT_LOG.md`).
 - Open targets: script executability (O2, 80%): published 38.9% mock and 33.3% live; after the Unit 8 page-flow fix 83.3% mock and 55.2% live on the same cases (a development-set result, not independent); parallel speed-up (NFR-23) 1.78x to 2.08x against 2.5x, not met (L-011).
 
 ## 2. Unit 8 work done (code and documents in the repository)
@@ -18,7 +18,7 @@ Start any new session, tool or login by reading this file. It is self-contained 
 | Executability fix: page flow (`goes_to`, prompt `sg-v3`, step-order and must-start-with-open checks), tolerant plan reader, readable schema errors, template fix; defects D-011, D-012; limitation L-013 | `src/aitaf/scriptgen/`, `src/aitaf/core/masking/validation.py`, `evaluation/results/generation_v3.csv`, `RESULTS.md` |
 | Presentation plan: 15 slides in total, scripts, recording checklist, Cowork prompt | `docs/project-management/UNIT8_PRESENTATION_PLAN.md` |
 | Report assembly kit with the facts sheet (use only its numbers) and the glossary | `docs/report-kit/` |
-| Test summary, acceptance matrix, golden run (regenerated 1 Dec 2026) | `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md`, `evaluation/golden/` |
+| Test summary, acceptance matrix, golden run (regenerated 7 Dec 2026) | `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md`, `evaluation/golden/` |
 
 ## 3. What is still to do (mostly the author's work)
 

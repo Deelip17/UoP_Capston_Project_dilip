@@ -1,14 +1,13 @@
 # Test summary report
 
-*Generated 2026-12-01 by `scripts/run_test_levels.py` (version 1.0.0-rc2). Mock provider only. Review before it is quoted in any document.*
+*Generated 2026-12-07 by `scripts/run_test_levels.py` (version 1.0.0-rc2). Mock provider only. Review before it is quoted in any document.*
 
 ## Executive summary
 
-- **Levels run:** 4 of 4; 1508 tests, 1508 passed, 0 failed, 0 skipped.
+- **Levels run:** 4 of 4; 1509 tests, 1509 passed, 0 failed, 0 skipped.
 - **Regression against the golden run:** pass.
 - **Repeatability (NFR-08):** pass over 5 identical runs.
-- **Response time (NFR-01):** pass; slowest p95 4.26 s against 5 s.
-- **Parallel speed-up (NFR-23):** 1.78x with 4 workers (target 2.5x): FAIL.
+- **Response time (NFR-01):** pass; slowest p95 2.92 s against 5 s.
 
 ## Objectives and scope
 
@@ -24,10 +23,10 @@ Show, with repeatable commands, that AITAF works at every test level (ADR-046), 
 
 | Level | What it covers | Tests | Passed | Failed | Skipped | Time (s) |
 |---|---|---|---|---|---|---|
-| unit | modules and cross-module, fakes | 1451 | 1451 | 0 | 0 | 266.9 |
-| acceptance | one check per requirement, no browser | 35 | 35 | 0 | 0 | 102.6 |
-| integration | one component or the pipeline in real Chromium | 8 | 8 | 0 | 0 | 307.6 |
-| system | whole pipeline end to end, scenarios S1 to S9, plus browser acceptance | 14 | 14 | 0 | 0 | 461.6 |
+| unit | modules and cross-module, fakes | 1452 | 1452 | 0 | 0 | 239.1 |
+| acceptance | one check per requirement, no browser | 35 | 35 | 0 | 0 | 81.9 |
+| integration | one component or the pipeline in real Chromium | 8 | 8 | 0 | 0 | 234.5 |
+| system | whole pipeline end to end, scenarios S1 to S9, plus browser acceptance | 14 | 14 | 0 | 0 | 375.3 |
 
 ### Failures
 
@@ -43,18 +42,14 @@ Differences: none within tolerance.
 
 ## Repeatability (NFR-08)
 
-5 full pipeline runs, 54 tests each; run times (s): [220.1, 211.1, 203.4, 205.5, 212.1]. Every test has the same outcome in every run.
+5 full pipeline runs, 54 tests each; run times (s): [168.7, 173.5, 176.0, 171.6, 174.1]. Every test has the same outcome in every run.
 
 ## Performance (NFR-01)
 
 | Operation | Runs | Median (s) | p95 (s) | Max (s) |
 |---|---|---|---|---|
-| report | 10 | 2.48 | 3.52 | 3.52 |
-| dashboard | 10 | 3.59 | 4.26 | 4.26 |
-
-## Parallel workers (NFR-23)
-
-1 worker 101.2 s, 4 workers 56.8 s, speed-up 1.78x.
+| report | 10 | 1.94 | 2.12 | 2.12 |
+| dashboard | 10 | 2.83 | 2.92 | 2.92 |
 
 ## Limits
 

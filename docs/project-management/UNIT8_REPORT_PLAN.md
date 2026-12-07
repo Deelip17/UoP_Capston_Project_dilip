@@ -44,10 +44,10 @@ Start from the Unit 7 manuscript (workspace `final-report/`: `CHAPTER1_INTRODUCT
 
 | Old (Unit 7, 29 to 30 Nov) | Now (facts sheet) | Chapters |
 |---|---|---|
-| 1,466 tests (unit 1,409) | 1,508 tests (unit 1,451), all passed, run of 1 Dec; say the Unit 7 run had 1,466 only if you describe the Unit 7 state | 1, 4, 6 |
+| 1,466 tests (unit 1,409) | 1,509 tests (unit 1,452), all passed, run of 7 Dec; say the Unit 7 run had 1,466 only if you describe the Unit 7 state | 1, 4, 6 |
 | 1,381 tests at the release candidate | keep only if the sentence says "at `v1.0.0-rc1`" | 4 |
 | Executability 38.9% mock and 33.3% live, "not met" | Published: 38.9% (21 of 54) and 33.3% (8 of 24), not met. **After the Unit 8 page-flow fix, on the same cases (development set, not independent): 83.3% (45 of 54) mock, 55.2% (16 of 29 accepted, from 60 cases) live.** The 80% target is met only by the mock. Cause: one wrong page order behind all 33 mock failures (D-011); live plans were also rejected for form errors (D-012) | 1, 4, 5, 6 |
-| Report p95 2.48 s, dashboard p95 3.47 s | 3.52 s and 4.26 s in the 1 Dec rerun (29 Nov: 2.48 s and 3.47 s); both under 5 s; figures vary with machine load | 4, 5, 6 |
+| Report p95 2.48 s, dashboard p95 3.47 s | 2.12 s and 2.92 s in the 7 Dec rerun (29 Nov: 2.48 s and 3.47 s; 1 Dec: 3.52 s and 4.26 s); both under 5 s; figures vary with machine load | 4, 5, 6 |
 | Speed-up 2.08x | 1.78x on 1 Dec (2.08x on 29 Nov); target 2.5x, not met either time | 1, 4, 5, 6 |
 | 9 or 10 defects, 11 or 12 limitations | 12 defects (5 high, 5 medium, 2 low), 13 limitations | 4, 5 |
 | Golden run 21 passed, 33 failed | 45 passed, 9 failed (changed because the generated scripts changed) | 4 |
@@ -97,7 +97,7 @@ All pictures under `evidence/unit08/deck/` were made from real runs by `scripts/
 
 ## 7. Gather before you run the prompt (readiness checklist)
 
-1. **Final numbers frozen.** If you change any code, rerun `python scripts/run_test_levels.py`, update the facts sheet, then run the prompt. Otherwise the 1 Dec figures stand.
+1. **Final numbers frozen.** If you change any code, rerun `python scripts/run_test_levels.py`, update the facts sheet, then run the prompt. Otherwise the 7 Dec figures stand.
 2. **O7 result** in `evaluation/authoring_time.csv` (stopwatch, `evaluation/AUTHORING_TIME_PROTOCOL.md`), or decide "not measured".
 3. **Instructor feedback** from Units 3 to 7 entered in `knowledge/PROJECT_DECISIONS.md` (Units 3 and 4 not received yet: they stay as "[FEEDBACK TO ENTER]").
 4. **Chapter 2 sources**: your reading notes for the sources you cite, saved as `reading-notes/CHAPTER2_READING_NOTES.md` (one note per source, template in `final-report/CHAPTER2_SOURCE_MAP.md` section 6). **On 7 Dec 2026 no Chapter 2 reading notes existed: `reading-notes/` held only the Unit 2 planning notes.** Confirm that every cited record is one you have read (ADR-009). See section 7a for the sources that matter most.
