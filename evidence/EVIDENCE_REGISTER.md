@@ -61,6 +61,12 @@
 | E17e_release_rc2 | Release v1.0.0-rc2 on GitHub, signed-out capture | unit07/screenshots/E17e_release_rc2.png | 30 Nov 2026 | Unit 7 |
 | E16b | Test cases by level, readable listing made from the JUnit files | unit07/logs/E16_test_cases_by_level.txt | 30 Nov 2026 | Unit 7 Part A |
 | E19 | Deck pictures for the Unit 8 presentation: terminal pictures of real command output (analyze, generate, review, execute before and after the fix, diagnose, heal, approve-heal, database), code pictures of real files (requirements, a generated script and its locators, the step-order check, the intent guard), and screenshots of the demo shop, the run reports and the dashboard; made by `scripts/make_deck_assets.py` from real runs, mock provider | unit08/deck/ (index in `unit08/deck/README.md`) | 6 Dec 2026 | Unit 8 slides |
+| E20 | Test summary report page on `develop` after the 7 Dec rerun (1,509 tests, all passed), signed-out capture | unit08/screenshots/E20_test_summary.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E21 | Defect log page on `develop`, signed-out capture | unit08/screenshots/E21_defect_log.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E22 | CI workflow runs, latest commit green, signed-out capture | unit08/screenshots/E22_ci_green.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E23 | Integration workflow runs, latest commit green, signed-out capture | unit08/screenshots/E23_integration_green.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E24 | Releases page (`v1.0.0-rc2` is the latest; retake after tagging `v1.0.0`) | unit08/screenshots/E24_release_page.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E25 | Repository front page on `main` (captured with `main` one commit behind `develop`; retake after the final merge) | unit08/screenshots/E25_repo_main.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
 
 Screenshot note (15 Nov 2026): the Unit 5 GitHub screenshots were captured signed out with Playwright; the thin URL banner at the top of each image was injected because Playwright does not capture the browser address bar. Code shots show the `develop` branch (code identical to tag v0.5.0).
 
