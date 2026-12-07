@@ -66,7 +66,7 @@
 | E22 | CI workflow runs, latest commit green, signed-out capture | unit08/screenshots/E22_ci_green.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
 | E23 | Integration workflow runs, latest commit green, signed-out capture | unit08/screenshots/E23_integration_green.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
 | E24 | Releases page (`v1.0.0-rc2` is the latest; retake after tagging `v1.0.0`) | unit08/screenshots/E24_release_page.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
-| E25 | Repository front page on `main` (captured with `main` one commit behind `develop`; retake after the final merge) | unit08/screenshots/E25_repo_main.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
+| E25 | Repository front page on `main` after the merge of `develop` (commit 6a342ba). The Contributors box still lists a stale `claude` entry (see E17d), so check before using it | unit08/screenshots/E25_repo_main.png | 7 Dec 2026 | Unit 8 report, Chapter 4 |
 
 Screenshot note (15 Nov 2026): the Unit 5 GitHub screenshots were captured signed out with Playwright; the thin URL banner at the top of each image was injected because Playwright does not capture the browser address bar. Code shots show the `develop` branch (code identical to tag v0.5.0).
 

@@ -2,9 +2,9 @@
 
 MSIT Capstone Project, University of the People. A working **prototype** of an AI-assisted quality-assurance pipeline, evaluated on public demonstration web applications only.
 
-> **Status:** Unit 5 core implemented and released as [v0.5.0](https://github.com/Deelip17/UoP_Capston_Project_dilip/releases/tag/v0.5.0). Four of the eight modules work (Requirement Analyzer, Test Case Generator, Script Generator, a Self-Healing core) with masking, an LLM Gateway, SQLite persistence and metrics. **Until v0.5.0 all LLM output came from a deterministic mock provider; since Unit 6 slice 1 an OpenAI provider (retry, cache, mock fallback) exists on `develop` and was smoke-tested on two requirements.** The Execution Engine, Failure Analyzer, Reporting Engine and Dashboard are not built yet (Units 6 and 7). What is and is not shown: [docs/project-management/UNIT5_HANDOFF.md](docs/project-management/UNIT5_HANDOFF.md).
+> **Status:** all eight components are built and tested (release candidate [v1.0.0-rc2](https://github.com/Deelip17/UoP_Capston_Project_dilip/releases/tag/v1.0.0-rc2)): 1,508 automated tests pass with 94% coverage. By default a deterministic mock provider stands in for the language model, so runs are repeatable and free; an OpenAI provider (retry, cache, call cap, audit log) is available and was used for the live-model results. Results and limits, including the targets that were not met, are in [docs/project-management/TEST_SUMMARY_REPORT.md](docs/project-management/TEST_SUMMARY_REPORT.md) and [docs/project-management/DEFECT_LOG.md](docs/project-management/DEFECT_LOG.md). To run the demo step by step, see [docs/user-guide/DEMO_RUNBOOK.md](docs/user-guide/DEMO_RUNBOOK.md).
 
-## What the framework will do
+## What the framework does
 
 Requirement text → **Requirement Analyzer** → **Test Case Generator** → **Script Generator** → **Execution Engine** ⇄ **Self-Healing Engine** → **Failure Analyzer** → **Reporting Engine** → **Dashboard**, supported by a Data Masking and Validation Layer, SQLite Persistence, Audit Logging and a single LLM Gateway. Two human approval gates keep a person in control of test scope and permanent locator changes.
 

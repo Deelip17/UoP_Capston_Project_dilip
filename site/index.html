@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AITAF: AI-powered test automation with a person in control</title>
+<meta name="description" content="Capstone portfolio: a working prototype that turns written requirements into approved test cases, Playwright scripts, results, failure explanations, a report and a dashboard.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <h1>AITAF: AI-powered test automation with a person in control</h1>
+  <p class="lead">A working prototype that turns written requirements into approved test cases, Playwright scripts, results, failure explanations, a report and a dashboard. Every claim below is measured, and the limits are stated next to the results.</p>
+  <p class="meta">MSIT capstone, University of the People. Python 3.12, Playwright, PyTest, SQLite, OpenAI API (with a built-in mock), GitHub Actions.</p>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#what">What it is</a></li>
+      <li><a href="#working">See it working</a></li>
+      <li><a href="#built">How it is built</a></li>
+      <li><a href="#tested">How it was tested</a></li>
+      <li><a href="#learned">What I learned</a></li>
+      <li><a href="#materials">All materials</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<section id="what">
+  <h2>What it is</h2>
+  <p>Teams spend a large share of testing effort reading requirements, writing test cases and scripts, repairing scripts when a page changes, and working out why tests failed. AITAF automates each of those steps with rules first and a language model second, and it keeps a person in charge: nothing continues past the test-case review, and no repaired locator is applied without approval.</p>
+  <figure>
+    <img src="assets/component_layers.png" alt="Layered diagram of the eight components: Requirement Analyzer, Test Case Generator, Script Generator, Execution Engine, Self-Healing Engine, Failure Analyzer, Reporting Engine and Dashboard, on top of a shared core of models, masking, the language-model gateway and the SQLite store.">
+    <figcaption>The eight components depend only on a shared core. Source: <code>docs/architecture/diagrams/component_layers.png</code>.</figcaption>
+  </figure>
+  <h3>Headline results</h3>
+  <table>
+    <caption>Results with their limits (single tester, one practice shop, mostly a mock model).</caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Automated tests</th><td>1,508 pass; coverage 94%; five identical full runs</td><td>Written by the author</td></tr>
+      <tr><th scope="row">Self-healing</th><td>32 of 37 broken locators repaired, every repair correct; all 10 wrong-answer controls refused</td><td>Text rewordings repaired only 2 of 7, by design</td></tr>
+      <tr><th scope="row">Failure classification</th><td>80.7% on 57 new failures</td><td>The 88.0% figure was tuned on the same failures and is not claimed</td></tr>
+      <tr><th scope="row">Script executability</th><td>83.3% with the mock after a fix (38.9% before); 55.2% with a live model (33.3% before)</td><td>Same cases, so a development result; the 80% target is met only by the mock</td></tr>
+      <tr><th scope="row">Parallel speed-up</th><td>1.78 times</td><td>Target of 2.5 times not met</td></tr>
+      <tr><th scope="row">Defects</th><td>12 found and fixed</td><td>13 limitations recorded</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="working">
+  <h2>See it working</h2>
+  <p>The application under test is a small practice shop with five pages, from login to order confirmation. The password field was changed on purpose, so every first login attempt failed and the healer had to propose a repair.</p>
+  <figure>
+    <img src="assets/shop_flow.png" alt="The five pages of the practice shop: login, product list, cart, checkout and order confirmation.">
+    <figcaption>The system under test. Source: <code>evidence/unit08/deck/shop_flow.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/out_execute_after.png" alt="Terminal output of a run in which all 21 tests pass and the healing line reports one repair proposed.">
+    <figcaption>Execution after the fix: 21 passed, one repair proposed. Source: <code>evidence/unit08/deck/out_execute_after.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/report_after_top.png" alt="The top of the generated report: pass rate 100 percent, with each metric stating how it is calculated.">
+    <figcaption>The generated report; every metric states its basis. Source: <code>evidence/unit08/deck/report_after_top.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/dashboard_top.png" alt="The dashboard: pass rate, coverage, executability, healing and cost, with a note that a trend needs at least three runs.">
+    <figcaption>The dashboard reads every stored run and says plainly when there are too few runs for a trend. Source: <code>evidence/unit08/deck/dashboard_top.png</code>.</figcaption>
+  </figure>
+  <p>To run it yourself, follow the <a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/blob/main/docs/user-guide/DEMO_RUNBOOK.md">demo runbook</a>: no API key and no cost, using the built-in mock model.</p>
+</section>
+
+<section id="built">
+  <h2>How it is built</h2>
+  <p>Requirement text is masked and screened for prompt injection before any model sees it, and all model calls go through one gateway that logs every call and can fall back to the mock. Everything is stored in one SQLite database.</p>
+  <figure>
+    <img src="assets/script_and_locators.png" alt="A generated Playwright test on the left, using named elements, and the stored locators on the right, with a primary locator and several fallbacks.">
+    <figcaption>A generated script and its locators. Source: <code>evidence/unit08/deck/script_and_locators.png</code>.</figcaption>
+  </figure>
+  <h3>Self-healing, with a rule that refuses opposite repairs</h3>
+  <figure>
+    <img src="assets/healing_ladder.png" alt="The healing ladder: classify the failure, try stored fallbacks, compare the page with the original element, optionally ask a model, then validate every candidate.">
+    <figcaption>The healing ladder, cheapest step first. Source: <code>docs/architecture/diagrams/healing_ladder.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/out_healing_commands.png" alt="Terminal output: a changed id repaired by similarity with confidence 0.92, and a request for an add button refused because the only candidate was a remove button.">
+    <figcaption>A repair and a refusal. Source: <code>evidence/unit08/deck/out_healing_commands.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/code_intent_guard.png" alt="Source code of the intent guard, which rejects a candidate whose action word is the opposite of the original, such as add versus remove.">
+    <figcaption>The intent guard in <a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/blob/main/src/aitaf/healing/validate.py"><code>src/aitaf/healing/validate.py</code></a>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/db_tables.png" alt="Row counts of the database tables: requirements, test cases, scripts, locators, results, healing events, failure analyses and audit records.">
+    <figcaption>Every number in the report traces to rows in one database. Source: <code>evidence/unit08/deck/db_tables.png</code>.</figcaption>
+  </figure>
+</section>
+
+<section id="tested">
+  <h2>How it was tested</h2>
+  <p>Testing runs at four levels (unit, integration, system, acceptance) in continuous integration on GitHub Actions. The evaluation was designed so that results can be negative, and several are.</p>
+  <figure>
+    <img src="assets/healing_by_kind.png" alt="Bar chart of the share of broken locators repaired correctly, by kind of change: class 100 percent, id 100 percent, xpath 100 percent, and reworded text 29 percent.">
+    <figcaption>Healing by kind of change: reworded text is the weak case (2 of 7). Source: <code>evaluation/results/charts/healing_by_kind.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/classification.png" alt="Bar chart of precision and recall of the rule-based failure classifier for each category: locator, assertion defect, timing flaky, environment and test data, where test data scores zero.">
+    <figcaption>Precision and recall per failure category; the test-data category is the weakest. Source: <code>evaluation/results/charts/classification.png</code>.</figcaption>
+  </figure>
+  <h3>A defect found and fixed</h3>
+  <p>Generated scripts were executable only 38.9% of the time with the mock. Grouping the failures showed one cause: the script opened the cart and then looked for the add button, which is on the product page. The generator now knows where each link leads and checks the steps page by page.</p>
+  <figure>
+    <img src="assets/script_before_after.png" alt="The same generated test before and after the fix: before, it looks for the add button on the cart page; after, it adds the product on the product page first.">
+    <figcaption>The same test before and after. Source: <code>evidence/unit08/deck/script_before_after.png</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/generation.png" alt="Bar chart of the share of executable generated scripts for three prompt versions with the mock and a live model: the page-catalogue version scores 39 and 33 percent, and the page-flow version after the fix scores 83 and 55 percent.">
+    <figcaption>Executability by prompt version: sg-v2 is before the fix, sg-v3 after; the target is 80%. Source: <code>evaluation/results/charts/generation.png</code>.</figcaption>
+  </figure>
+  <p>The full account, including the twelve defects and thirteen limitations, is in the <a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/blob/main/docs/project-management/DEFECT_LOG.md">defect log</a> and the <a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/blob/main/docs/project-management/TEST_SUMMARY_REPORT.md">test summary report</a>.</p>
+</section>
+
+<section id="learned">
+  <h2>What I learned</h2>
+  <ul>
+    <li>Measure first, fix second: grouping the failures turned a weak result into one fixable cause.</li>
+    <li>Small-model output needs checks. A plan that looks right can be wrong about where a link leads, so the plan is validated before it is saved.</li>
+    <li>Rules before models: cheap, repeatable rules decide what they can, and a model is asked only when they cannot.</li>
+    <li>Report limits next to results. The target for executability is met only by the mock, and the portfolio says so.</li>
+  </ul>
+  <p>Next steps: learn where forms lead, test a second public application, and add independent testers.</p>
+</section>
+
+<section id="materials">
+  <h2>All materials</h2>
+  <ul>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip">Source code and documentation (GitHub repository)</a></li>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/tree/main/docs/architecture">Architecture and design documents</a></li>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/tree/main/docs/adr">Architecture decision records</a></li>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/blob/main/docs/user-guide/DEMO_RUNBOOK.md">Demo runbook (step-by-step)</a></li>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/tree/main/docs/maintenance">Maintenance plan</a></li>
+    <li><a href="https://github.com/Deelip17/UoP_Capston_Project_dilip/actions">Continuous integration runs</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>The prototype was evaluated on a practice web application with synthetic data only. Parts of the text and code were drafted with AI assistance and reviewed by the author.</p>
+</footer>
+</body>
+</html>
