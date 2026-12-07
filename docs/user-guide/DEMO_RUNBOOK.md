@@ -9,7 +9,7 @@ A step-by-step script for the recorded demo (Unit 8, Part B) and for teaching a 
 | Version | Parts | Length |
 |---|---|---|
 | **Teaching tour** (a new person learns the tool, you can pause and explain) | all parts | about 35 minutes |
-| **Video version** (rubric Part B, inside a 10 to 15 minute video that also has slides) | the parts marked **[video]**, see section 14 | about 6 to 7 minutes |
+| **Video version** (rubric Part B, inside a 10 to 15 minute video that also has slides) | the parts marked **[video]**, see section 14; the exact commands and words are in `docs/project-management/UNIT8_VIDEO_SCRIPT.md` (steps D1 to D9) | about 5 min 45 s |
 
 ## 1. Words used in this guide (say them the same way every time)
 
@@ -423,7 +423,7 @@ Then run `python -m aitaf metrics --db reports/demo/steps.db` for time and cost 
 
 **Say:** "Everything the tool decides is stored in this one file, so any number in the report can be traced to rows. The audit table records every AI call, and it says mock here because I used the pretend provider."
 
-## 13. Part 10: closing summary (about 40 seconds) [video] (rubric B.3: innovation, optimizations, real-world value)
+## 13. Part 10: closing summary (about 1 minute in the teaching tour; 45 s in the video) [video] (rubric B.3: innovation, optimizations, real-world value)
 
 **Show:** `docs/project-management/TEST_SUMMARY_REPORT.md`, or stay on the terminal with the last report open.
 
@@ -439,18 +439,18 @@ Then run `python -m aitaf metrics --db reports/demo/steps.db` for time and cost 
 
 | Part | Teaching tour | Video version |
 |---|---|---|
-| 1 Introduce | 1 min | 30 s |
-| 2 Requirements | 2 min | 25 s |
-| 3 App tour | 2 min | 25 s |
-| 4 Stages | 9 min | 90 s (4.1 analyze, 4.2 generate, 4.3 gate with one approval, 4.5 execute talking over the run, 4.6 diagnose) |
-| 5 Why 6 failed, and the fix | 4 min | 60 s (the cause, the four-step fix, the run after the fix) |
+| 1 Introduce | 1 min | 25 s |
+| 2 Requirements | 2 min | 10 s |
+| 3 App tour | 2 min | skip (slide 3 shows the shop) |
+| 4 Stages | 9 min | 120 s (4.1 to 4.3 in 55 s; 4.4 script, 4.5 execute talking over the run, 4.6 diagnose in 65 s) |
+| 5 Why 6 failed, and the fix | 4 min | 55 s (the cause, the fix, the run after the fix) |
 | 6 One command | 2 min | skip |
-| 7 Reports, graphs, numbers | 5 min | 50 s (report summary, dashboard, one evaluation chart) |
-| 8 Healer step by step | 6 min | 50 s (8.3 first command and the refusal; 8.4 approval) |
+| 7 Reports, graphs, numbers | 5 min | 35 s (report and dashboard; the charts are on slides 11 and 12) |
+| 8 Healer step by step | 6 min | 40 s (8.3 the refusal; 8.4 approval) |
 | 9 Database | 3 min | 15 s (counts and the healing table) |
-| 10 Closing | 1 min | 40 s |
+| 10 Closing | 1 min | 45 s (the short version, step D9 of the video script) |
 
-The video version adds up to about 6 min 45 s (part 1 includes the setup list). With about 7 minutes of slides the video is about 14 minutes; it must be 10 to 15 minutes in total.
+The video version adds up to 5 min 45 s. With 8 min 30 s of slides the video is 14 min 15 s; it must be 10 to 15 minutes in total.
 
 ## 15. If something goes wrong
 

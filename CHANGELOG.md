@@ -4,6 +4,9 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+- Unit 8 deck material: `scripts/make_deck_assets.py` (pictures of real runs for the slides, in `evidence/unit08/deck/`), `docs/project-management/UNIT8_VIDEO_SCRIPT.md` (full run of show for the video), and a presentation plan of 15 slides that explains every step of the pipeline.
+
 ### Changed
 - Golden run (`evaluation/golden/golden_run.json`) rewritten from the first pipeline run after the page-flow fix: 54 results, 45 passed, 9 failed (was 21 and 33), because the generated scripts changed (D-011). `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md` and the E16 evidence were regenerated (1,508 tests, all passing).
 
