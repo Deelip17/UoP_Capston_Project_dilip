@@ -54,10 +54,7 @@ Show-Result "D0 shop answers" $true "(HTTP 200 at $shop/login)"
 Step "D3 analyze" { python -m aitaf analyze --input data/requirements/demo_requirements.md --db $db } "7 ready, 1 flagged"
 Step "D4 generate" { python -m aitaf generate --db $db } "21 test cases"
 Step "D4 approve the first case by hand" { python -m aitaf review --db $db --approve TC-EAE9074F-01 } "TC-EAE9074F-01 -> Approved"
-$ids = python -m aitaf review --db $db --list | ForEach-Object { ($_ -split '\s+')[0] } | Where-Object { $_ -like 'TC-*' }
-foreach ($id in $ids) { python -m aitaf review --db $db --approve $id 2>$null | Out-Null }
-$approved = @(python -m aitaf review --db $db --list | Where-Object { $_ -match "Approved" }).Count
-Show-Result "D4 approve the rest" ($approved -eq 21) "($approved of 21 approved)"
+Step "D4 approve the rest" { & "$PSScriptRoot\demo_approve_all.ps1" -Db $db } "21 of 21 test cases approved"
 
 Step "D5 script (first version, page flow off)" { python -m aitaf script --db $db --out-dir reports/demo/before/scripts --base-url $shop --pages data/dom/shop --no-page-flow } "21 scripts written"
 Step "D5 execute with healing" { python -m aitaf execute --scripts reports/demo/before/scripts --base-url $shop --db $db --evidence reports/demo/before/runs --heal --baseline data/dom/shop @headedArgs } "15 passed, 6 failed"
