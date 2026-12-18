@@ -16,6 +16,7 @@ OPTIONS = {
     "playwright": (
         "--aitaf-headed",
         "--aitaf-slow-mo-ms",
+        "--aitaf-window-pos",
         "--aitaf-timeout-ms",
         "--aitaf-allowed-hosts",
     ),

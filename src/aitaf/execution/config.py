@@ -25,6 +25,7 @@ class RunConfig(BaseModel):
     driver: Literal["playwright", "selenium"] = "playwright"
     headless: bool = True
     slow_mo_ms: int = Field(default=0, ge=0, le=5_000)
+    window_pos: str = Field(default="", pattern=r"^(-?\d{1,5},-?\d{1,5})?$")
     timeout_ms: int = Field(default=10_000, ge=100, le=300_000)
     retries: int = Field(default=0, ge=0, le=5)
     workers: int = Field(default=1, ge=1, le=8)

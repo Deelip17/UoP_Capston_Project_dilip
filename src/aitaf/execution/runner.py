@@ -457,6 +457,8 @@ class ExecutionEngine:
             command.append("--aitaf-headed")
         if config.slow_mo_ms:
             command += ["--aitaf-slow-mo-ms", str(config.slow_mo_ms)]
+        if config.window_pos:
+            command += ["--aitaf-window-pos", config.window_pos]
         if config.checkpoints:
             command.append("--aitaf-checkpoints")
         if config.workers > 1:

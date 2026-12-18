@@ -60,6 +60,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--slow-mo-ms", type=int, default=0, help="pause after each browser action, to follow it"
     )
+    parser.add_argument(
+        "--window-pos",
+        default="",
+        help="X,Y of the headed browser window, e.g. 1920,0 for a second screen",
+    )
     parser.add_argument("--no-dashboard", action="store_true", help="skip the dashboard")
 
 
@@ -129,6 +134,8 @@ def run_pipeline(args: argparse.Namespace, stage: Stage) -> int:
         execute += ["--evidence", str(evidence), "--timeout-ms", str(args.timeout_ms)]
         if args.headed:
             execute += ["--headed", "--slow-mo-ms", str(args.slow_mo_ms)]
+            if args.window_pos:
+                execute += ["--window-pos", args.window_pos]
         if args.heal:
             execute += ["--heal", *(["--baseline", pages] if pages else [])]
         second: list[tuple[str, list[str], tuple[int, ...]]] = [

@@ -152,9 +152,11 @@ def page(request):
     slow_mo = config.getoption("--aitaf-slow-mo-ms", default=0)
     timeout = config.getoption("--aitaf-timeout-ms", default=10000)
     hosts = [h for h in config.getoption("--aitaf-allowed-hosts", default="").split(",") if h]
+    position = config.getoption("--aitaf-window-pos", default="")
+    args = ["--window-position=" + position] if headed and position else []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=not headed, slow_mo=slow_mo)
-        page = browser.new_page()
+        browser = playwright.chromium.launch(headless=not headed, slow_mo=slow_mo, args=args)
+        page = browser.new_page(no_viewport=True) if args else browser.new_page()
         page.set_default_timeout(timeout)
         if hosts:
 

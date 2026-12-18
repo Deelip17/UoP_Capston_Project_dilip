@@ -34,6 +34,11 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption(
         "--aitaf-slow-mo-ms", type=int, default=0, help="pause after every browser action (demo)"
     )
+    group.addoption(
+        "--aitaf-window-pos",
+        default="",
+        help="X,Y of the headed browser window, e.g. 1920,0 for a second screen (demo)",
+    )
     group.addoption("--aitaf-timeout-ms", type=int, default=10_000, help="default action timeout")
     group.addoption("--aitaf-allowed-hosts", default="", help="comma-separated browser allow-list")
     group.addoption(

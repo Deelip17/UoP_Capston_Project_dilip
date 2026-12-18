@@ -7,16 +7,17 @@
 #   Terminal A (this script):
 #     .\scripts\demo_rehearsal.ps1            (headless, quickest, about 6 minutes)
 #     .\scripts\demo_rehearsal.ps1 -Headed    (Chromium visible, as in the video, about 10 minutes)
+#     .\scripts\demo_rehearsal.ps1 -Headed -WindowPos 1920,0   (browser on the second screen)
 #
 # It deletes and recreates reports\demo (and nothing else). Afterwards run
 # .\scripts\demo_reset.ps1 again so that the real take starts clean.
-param([switch]$Headed)
+param([switch]$Headed, [string]$WindowPos = "")
 
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 $shop = "http://127.0.0.1:8792"
 $db = "reports/demo/steps.db"
-$headedArgs = @(); if ($Headed) { $headedArgs = @("--headed") }
+$headedArgs = @(); if ($Headed) { $headedArgs = @("--headed"); if ($WindowPos) { $headedArgs += @("--window-pos", $WindowPos) } }
 $results = New-Object System.Collections.ArrayList
 
 function Show-Result($name, $ok, $detail) {

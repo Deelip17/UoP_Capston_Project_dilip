@@ -267,6 +267,11 @@ def _add_execute_options(stage: argparse.ArgumentParser) -> None:
     stage.add_argument(
         "--slow-mo-ms", type=int, default=0, help="pause after each browser action, to follow it"
     )
+    stage.add_argument(
+        "--window-pos",
+        default="",
+        help="X,Y of the headed browser window, e.g. 1920,0 for a second screen",
+    )
     stage.add_argument("--timeout-ms", type=int, default=10_000, help="default action timeout")
     stage.add_argument("--retries", type=int, default=0, help="reruns of a failing test (0 to 5)")
     stage.add_argument("--workers", type=int, default=1, help="parallel workers (1 to 8)")
@@ -598,6 +603,7 @@ def _execute(settings: Settings, args: argparse.Namespace) -> int:
             driver=args.driver,
             headless=not args.headed,
             slow_mo_ms=args.slow_mo_ms,
+            window_pos=args.window_pos,
             timeout_ms=args.timeout_ms,
             retries=args.retries,
             workers=args.workers,
