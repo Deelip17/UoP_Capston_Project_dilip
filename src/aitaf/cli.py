@@ -234,6 +234,11 @@ def build_parser() -> argparse.ArgumentParser:
     review.add_argument("--status", choices=[s.value for s in ReviewStatus], help="filter --list")
     review.add_argument("--approve", metavar="TC_ID", help="approve a test case")
     review.add_argument("--reject", metavar="TC_ID", help="reject a test case")
+    review.add_argument(
+        "--approve-all",
+        action="store_true",
+        help="approve every Pending test case (a demonstration shortcut, not a review)",
+    )
     return parser
 
 
@@ -811,7 +816,14 @@ def _review(args: argparse.Namespace) -> int:
         if args.reject:
             set_review_status(repo, run_id, args.reject, ReviewStatus.REJECTED)
             print(f"{args.reject} -> Rejected")
-        if args.list or not (args.approve or args.reject):
+        if args.approve_all:
+            pending = repo.list_test_cases(run_id, ReviewStatus.PENDING)
+            for case in pending:
+                set_review_status(repo, run_id, case.tc_id, ReviewStatus.APPROVED)
+            total = len(repo.list_test_cases(run_id))
+            approved = len(repo.list_test_cases(run_id, ReviewStatus.APPROVED))
+            print(f"{approved} of {total} test cases approved")
+        if args.list or not (args.approve or args.reject or args.approve_all):
             status = ReviewStatus(args.status) if args.status else None
             for case in repo.list_test_cases(run_id, status):
                 print(f"{case.tc_id}  {case.review_status.value:<8}  {case.title}")

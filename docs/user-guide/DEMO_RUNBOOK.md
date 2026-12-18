@@ -138,17 +138,16 @@ Say: "I switched on three changes to the password field of the shop, so any save
 
 **You see:** `TC-EAE9074F-01 -> Approved` and a line of JSON text (the audit log).
 
-**Say:** "A reviewer approves or rejects cases one at a time; each decision is also written to an audit log. To save time I now approve all the others with a short loop; in real use someone reads them."
+**Say:** "A reviewer approves or rejects cases one at a time; each decision is also written to an audit log. To save time I now approve all the others with one command, a shortcut for the video; in real use someone reads them."
 
-**Do (PowerShell):**
+**Do:**
 
 ```
-$ids = python -m aitaf review --db reports/demo/steps.db --list | ForEach-Object { ($_ -split '\s+')[0] } | Where-Object { $_ -like 'TC-*' }
-foreach ($id in $ids) { python -m aitaf review --db reports/demo/steps.db --approve $id 2>$null | Out-Null }
+python -m aitaf review --db reports/demo/steps.db --approve-all
 python -m aitaf review --db reports/demo/steps.db --list | Select-Object -First 3
 ```
 
-**You see:** the first three cases now say **Approved** (21 were found and approved).
+**You see:** `21 of 21 test cases approved`, then the first three cases saying **Approved**.
 
 ### 4.4 script: turn approved cases into scripts (first, the way the original version did it)
 

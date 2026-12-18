@@ -277,6 +277,25 @@ def test_review_command_changes_status_and_scripting_list(
 
 
 @pytest.mark.blackbox
+def test_review_approve_all_approves_every_pending_case_and_keeps_rejections(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The demonstration shortcut approves what is Pending and never overrides a rejection."""
+    db = tmp_path / "aitaf.db"
+    analyze_sample(db)
+    assert main(["generate", "--db", str(db)]) == 0
+    capsys.readouterr()
+    assert main(["review", "--db", str(db), "--list"]) == 0
+    ids = [line.split()[0] for line in capsys.readouterr().out.splitlines() if line.strip()]
+    assert main(["review", "--db", str(db), "--reject", ids[0]]) == 0
+    capsys.readouterr()
+    assert main(["review", "--db", str(db), "--approve-all"]) == 0
+    assert f"{len(ids) - 1} of {len(ids)} test cases approved" in capsys.readouterr().out
+    assert main(["review", "--db", str(db), "--list", "--status", "Rejected"]) == 0
+    assert capsys.readouterr().out.split()[0] == ids[0]
+
+
+@pytest.mark.blackbox
 def test_review_of_unknown_case_fails_clearly(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
