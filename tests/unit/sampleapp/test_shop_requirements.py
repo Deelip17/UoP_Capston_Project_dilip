@@ -3,7 +3,7 @@
 The set was fixed before any measurement: 18 clear requirements and 2 deliberately
 vague ones ("easy", "fast") that the analyzer must flag. It also acts as a regression
 test for the injection screen, which once rejected a legitimate requirement that
-mentioned the word "password" (see PROGRESS_LOG.md).
+mentioned the word "password".
 """
 
 from __future__ import annotations

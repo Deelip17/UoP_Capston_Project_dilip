@@ -39,3 +39,20 @@ dist/
 
 # Local-only guide, not published (author decision, 30 Nov 2026)
 docs/user-guide/EXPLAINER_AND_VIDEO_GUIDE.md
+
+# Working notes, handoffs, plans and prompts for writing the course documents: kept locally, not published
+docs/project-management/CHAPTER2_SOURCE_MAP.md
+docs/project-management/EVIDENCE_SESSION_BRIEF.md
+docs/project-management/PROGRESS_LOG.md
+docs/project-management/RESUME_HERE.md
+docs/project-management/UNIT*_HANDOFF.md
+docs/project-management/UNIT*_SCREENSHOT_GUIDE.md
+docs/project-management/UNIT*_EVIDENCE_BRIEF.md
+docs/project-management/UNIT*_PLAN.md
+docs/project-management/UNIT*_PRESENTATION_PLAN.md
+docs/project-management/UNIT*_REPORT_PLAN.md
+docs/project-management/UNIT*_VIDEO_SCRIPT*.md
+docs/report-kit/REPORT_ASSEMBLY_KIT.md
+scripts/make_deck_assets.py
+scripts/make_slide_diagrams.py
+tests/unit/quality/test_report_kit.py

@@ -1,4 +1,4 @@
-# Rehearsal of the whole Unit 8 demo (docs/project-management/UNIT8_VIDEO_SCRIPT.md, Part B).
+# Rehearsal of the whole demo (docs/user-guide/DEMO_RUNBOOK.md).
 # It runs every command of steps D3 to D11 in order and checks that each prints what the
 # video script says it will. Run it BEFORE you record; it does not record anything.
 #

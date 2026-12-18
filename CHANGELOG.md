@@ -5,7 +5,6 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 ## [Unreleased]
 
 ### Added
-- Unit 8 deck material: `scripts/make_deck_assets.py` (pictures of real runs for the slides, in `evidence/unit08/deck/`), `docs/project-management/UNIT8_VIDEO_SCRIPT.md` (full run of show for the video), and a presentation plan of 15 slides that explains every step of the pipeline.
 
 ### Changed
 - Golden run (`evaluation/golden/golden_run.json`) rewritten from the first pipeline run after the page-flow fix: 54 results, 45 passed, 9 failed (was 21 and 33), because the generated scripts changed (D-011). `TEST_SUMMARY_REPORT.md`, `ACCEPTANCE_MATRIX.md` and the E16 evidence were regenerated (1,508 tests, all passing).
@@ -31,8 +30,8 @@ Format: Keep a Changelog. Versions follow Semantic Versioning.
 Unit 7: testing, maintenance planning and the report kit. No product feature was added; the fixes below change report and healing behaviour.
 
 ### Added
-- Unit 7 slice U7-8: handoff for the two Unit 7 documents (`UNIT7_HANDOFF.md`, `UNIT7_SCREENSHOT_GUIDE.md`, `UNIT7_EVIDENCE_BRIEF.md`, with two writer prompts) and the test-case listing `evidence/unit07/logs/E16_test_cases_by_level.txt`.
-- Unit 7 slice U7-7: report assembly kit in `docs/report-kit/` (chapter map, facts sheet with sources, evidence and appendices maps, Gantt template) and the project glossary with abbreviations; a test checks that the kit only names files that exist.
+- Unit 7 slice U7-8: the test-case listing `evidence/unit07/logs/E16_test_cases_by_level.txt`.
+- Unit 7 slice U7-7: the project glossary with abbreviations (`docs/report-kit/GLOSSARY.md`).
 - Unit 7 slice U7-6: maintenance plan (`docs/maintenance/MAINTENANCE_PLAN.md`), release checklist, Dependabot configuration for pip and GitHub Actions, issue templates for bugs, enhancements and change requests, and a weekly `scheduled-maintenance.yml` (vulnerability audit, outdated list, default tests).
 - Unit 7 slice U7-5: the defect log names a commit for every fixed defect, summarises defects by severity and by the test level that found them, and lists the requirements not fully met; `tests/unit/quality/test_defect_log.py` keeps it traceable.
 - Unit 7 slice U7-4: `scripts/run_test_levels.py` (logic in `aitaf.quality.levels`) runs the unit, acceptance, integration and system levels, compares a full pipeline run with the committed golden run (`evaluation/golden/golden_run.json`), repeats the pipeline five times (NFR-08), times report and Dashboard over ten runs (NFR-01) and 1 versus 4 workers (NFR-23), and writes `TEST_SUMMARY_REPORT.md`. Result: all 1,466 tests pass, outcomes identical in five runs, p95 3.47 s, speed-up 2.08x (target 2.5x, not met).
@@ -46,7 +45,7 @@ Unit 7: testing, maintenance planning and the report kit. No product feature was
 ## [1.0.0-rc1] - 2026-11-16
 
 ### Added
-- Unit 6 slice U6-11: `UNIT6_HANDOFF.md`, `UNIT6_SCREENSHOT_GUIDE.md` (shot list, coverage matrix, two prompts for the document writers) and `UNIT6_EVIDENCE_BRIEF.md`; evidence for the end-to-end run (`evidence/unit06/E10_pipeline/`), the Dashboard (`E11_dashboard/`), the deployment checks and the tag.
+- Unit 6 slice U6-11: evidence for the end-to-end run (`evidence/unit06/E10_pipeline/`), the Dashboard (`E11_dashboard/`), the deployment checks and the tag.
 - Unit 6 slice U6-10: `Dockerfile` (Python 3.12, Chromium, report extras, non-root user, mock provider by default), `.dockerignore`, `docs/user-guide/DEPLOYMENT.md` (methods and choice, variables, install, build and run commands), a CI job that builds the image and runs the pipeline inside it, and tests that keep the guide and the settings in step.
 - Unit 6 slice U6-9: `aitaf run` runs the whole pipeline (analyze, generate, human gate or `--approve-all`, script, execute, diagnose, report, dashboard), with `--demo-shop` and `--mutation` for a self-contained demonstration; `aitaf approve-heal` closes the approval gap between an execution run and the stored locators; `integration.yml` runs the real-browser tests on pull requests.
 - Unit 6 slice U6-7: `aitaf dashboard` writes a static page (`dashboard.html`, `dashboard.csv`, three charts) over every stored run: pass rate, coverage, executability, healing, accuracy, latency, cost and the trend. `Repository.list_runs_with_results`.
@@ -65,8 +64,8 @@ Unit 7: testing, maintenance planning and the report kit. No product feature was
 - Unit 6 slice U6-2: `aitaf.sampleapp`, a local demo shop (login, products, cart, checkout, confirmation) with 10 target elements and a catalogue of 37 seeded locator mutations (id, class, structure, text), a pure page renderer with a ground-truth oracle mode, a loopback-only standard-library server, DOM fixtures in `data/dom/shop/` and the 20-requirement set `data/requirements/shop_requirements.md`; `python -m aitaf.sampleapp serve|snapshot|list`.
 - Fix: the prompt-injection screen no longer rejects ordinary requirements that mention a password, a secret or instructions (rule `prompt-leak` narrowed to real leak targets).
 - Unit 6 slice U6-1: OpenAI provider behind the gateway (`aitaf.core.llm.openai_provider`), retry with exponential back-off for transient errors (NFR-06), on-disk response cache (ADR-026), provider factory, settings `LLM_MODEL`, `LLM_MAX_RETRIES`, `LLM_TIMEOUT_S`, `LLM_CACHE_DIR`; cache hits audited as `<provider>+cache` at zero cost; the command line uses the live provider when `LLM_PROVIDER=openai` and labels its output by model. Live smoke test log E04b.
-- Unit 6 planning: `docs/project-management/UNIT6_PLAN.md` (decisions, artefact checklist, evaluation design, slices U6-0 to U6-11, three-session workflow) and `docs/project-management/EVIDENCE_SESSION_BRIEF.md` (instructions for the screenshot-only session); Unit 5 screenshots registered (E04 to E17b).
-- Unit 5 slice 8: a README for every top-level package (each with a "Not built" section), documentation tests, the Unit 5 handoff document for writing the paper (`docs/project-management/UNIT5_HANDOFF.md`) an updated top-level README with a quick start, and a screenshot guide with the assignment coverage matrix and the Cowork prompt (`docs/project-management/UNIT5_SCREENSHOT_GUIDE.md`).
+- Unit 6 planning and registration of the Unit 5 screenshots (E04 to E17b).
+- Unit 5 slice 8: a README for every top-level package (each with a "Not built" section), documentation tests and an updated top-level README with a quick start.
 
 ## [0.5.0] - 2026-11-14
 
